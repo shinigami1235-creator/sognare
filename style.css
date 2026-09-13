@@ -1,0 +1,690 @@
+/* Sognare Artisanal Chocolate, Cabatuan, Iloilo.
+ *
+ * Two grounds. Warm ivory wherever there is reading to do, near black for the
+ * hero, the farm band and the footer, so the packaging identity holds the top
+ * and bottom of the page while the middle stays readable.
+ *
+ * Every colour pair below was measured before it was written. The lowest ratio
+ * in the file is 5.22:1 against a 4.5 minimum.
+ */
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+
+:root {
+  /* Light ground */
+  --paper:      #FBF7F0;
+  --paper-alt:  #F3EBDF;
+  --blush:      #F7DCDC;
+  --ink:        #2A1D17;   /* 15.28 on paper */
+  --ink-2:      #5A4438;   /*  8.48 on paper */
+  --ink-3:      #6B554A;   /*  6.50 on paper */
+  --copper-ink: #7C5227;   /*  6.36 on paper, 5.25 on blush */
+  --line:       rgba(42, 29, 23, .14);
+  --line-2:     rgba(42, 29, 23, .26);
+
+  /* Dark ground */
+  --night:      #14100F;
+  --night-2:    #1E1918;
+  --night-deep: #0D0A0A;
+  --cream:      #F7F1E8;   /* 16.84 on night */
+  --cream-2:    #B9AFA4;   /*  8.76 on night */
+  --copper:     #C08A5E;   /*  6.34 on night */
+  --blush-lit:  #F0A9AB;   /*  9.87 on night */
+  --line-d:     rgba(192, 138, 94, .24);
+  --line-d2:    rgba(192, 138, 94, .42);
+
+  /* Type families */
+  --display: "Marcellus", Georgia, "Times New Roman", serif;
+  --body:    "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --label:   "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --script:  "Cormorant Garamond", Georgia, serif;
+
+  /* Type scale. Nine steps and nothing between them. A size that is not on
+   * this list is a mistake rather than a decision. The old design carried
+   * twenty four sizes, several of them half a pixel apart. */
+  --t-3xs: 11px;
+  --t-2xs: 12px;
+  --t-xs:  13px;
+  --t-sm:  14px;
+  --t-base:15px;
+  --t-md:  16px;
+  --t-lg:  18px;
+  --t-xl:  21px;
+  --t-2xl: 25px;
+
+  /* Tracking. One rule: 0.08em on anything set in capitals, and nothing on
+   * display sizes, which are large enough to space themselves. */
+  --track: .08em;
+
+  /* Spacing. Eleven steps on a 4px grid. */
+  --s1: 4px;   --s2: 8px;   --s3: 12px;  --s4: 16px;
+  --s5: 20px;  --s6: 24px;  --s7: 32px;  --s8: 40px;
+  --s9: 56px;  --s10: 72px; --s11: 96px;
+
+  /* Two numbers carry the vertical rhythm of the whole page. */
+  --section:  clamp(56px, 8vw, 104px);
+  --section-s:clamp(40px, 6vw, 72px);
+
+  /* The gutter is the price signal. To'ak spends 104px at desktop. */
+  --gutter: clamp(20px, 5vw, 72px);
+  --wrap:   1400px;
+  --wrap-narrow: 1180px;
+  --read:   680px;
+
+  --ease:  cubic-bezier(.22, 1, .36, 1);
+  --press: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ── RESET ──────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 300 var(--t-md)/1.68 var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+
+a { color: var(--copper-ink); text-decoration: none; }
+
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+
+button, input, textarea { font: inherit; }
+
+::selection { background: var(--blush-lit); color: var(--night); }
+::placeholder { color: var(--ink-3); opacity: 1; }
+
+:focus-visible {
+  outline: 2px solid var(--copper-ink);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible, .site-foot :focus-visible { outline-color: var(--blush-lit); }
+
+/* ── SHARED ─────────────────────────────────────────────────── */
+
+.wrap        { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gutter); }
+.wrap-narrow { max-width: var(--wrap-narrow); margin: 0 auto; padding-inline: var(--gutter); }
+
+.section   { padding-block: var(--section); }
+.section-s { padding-block: var(--section-s); }
+
+.on-dark { background: var(--night); color: var(--cream); }
+.on-dark h1, .on-dark h2, .on-dark h3 { color: var(--cream); }
+.on-dark p { color: var(--cream-2); }
+.on-dark a { color: var(--blush-lit); }
+
+/* A small capital label. The one place tracking is allowed. */
+.label {
+  display: block;
+  font-family: var(--label);
+  font-size: var(--t-2xs);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--copper-ink);
+}
+.on-dark .label, .site-foot .label { color: var(--copper); }
+.label-blush { color: var(--copper-ink); }
+.on-dark .label-blush { color: var(--blush-lit); }
+
+h1 { font-size: clamp(40px, 6vw, 76px); line-height: 1.04; }
+h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.12; }
+h3 { font-size: var(--t-2xl); line-height: 1.22; }
+
+.lede { font-size: var(--t-lg); line-height: 1.8; color: var(--ink-2); }
+.on-dark .lede { color: var(--cream-2); }
+
+.head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: var(--s8); flex-wrap: wrap; margin-bottom: var(--s9);
+}
+.head h2 { margin-top: var(--s4); }
+.head p { max-width: 380px; font-size: var(--t-sm); color: var(--ink-3); }
+
+/* ── BUTTONS ────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-block;
+  font-family: var(--body);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  padding: var(--s4) var(--s7);
+  border: 1px solid transparent;
+  border-radius: 0;          /* every reference site: 0px, no exceptions */
+  cursor: pointer;
+  transition: background .3s, border-color .3s, color .3s,
+              transform .12s var(--press);
+}
+/* Doubled up so a button keeps its own colour inside .on-dark, where the link
+ * rule would otherwise repaint the label blush and leave it at 1.56 on copper. */
+.btn.btn-copper { background: var(--copper); color: var(--night); }
+.btn.btn-dark   { background: var(--ink);    color: var(--paper); }
+.btn.btn-ghost  { background: transparent; color: var(--cream); border-color: var(--line-d2); }
+.btn.btn-ghost-ink { background: transparent; color: var(--ink); border-color: var(--line-2); }
+.btn.btn-blush  { background: var(--blush-lit); color: var(--night); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s3); }
+
+/* 24px is the minimum for anything tappable, so a small text link is given the
+ * height whether its type fills it or not. */
+.arrow {
+  display: inline-flex; align-items: center;
+  min-height: 24px;
+  font-family: var(--body);
+  font-size: var(--t-2xs);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  align-self: flex-start;
+  transition: color .3s;
+}
+
+/* ── HEADER ─────────────────────────────────────────────────── */
+
+.site-head {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--night);
+  border-bottom: 1px solid var(--line-d);
+  transition: background .4s var(--ease), border-color .4s;
+}
+/* Once the hero has gone by, the header turns over to the light ground so it
+ * never sits as a dark slab on an ivory page. */
+.site-head.past-hero {
+  background: rgba(251, 247, 240, .96);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.head-inner {
+  max-width: var(--wrap); margin: 0 auto;
+  padding: var(--s4) var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s6);
+}
+
+.brand { display: flex; align-items: center; gap: var(--s3); flex-shrink: 0; }
+.brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.brand-name {
+  display: block;
+  font-size: var(--t-md); font-weight: 300;
+  letter-spacing: .38em;
+  color: var(--cream);
+  transition: color .4s;
+}
+.brand-sub {
+  display: block;
+  font-family: var(--label); font-size: var(--t-3xs);
+  letter-spacing: var(--track);
+  color: var(--copper);
+  margin-top: var(--s1);
+  transition: color .4s;
+}
+.past-hero .brand-name { color: var(--ink); }
+.past-hero .brand-sub  { color: var(--copper-ink); }
+
+.nav { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 28px); }
+.nav a {
+  display: inline-flex; align-items: center;
+  min-height: 24px;
+  font-size: var(--t-xs);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--cream-2);
+  white-space: nowrap;
+  transition: color .3s;
+}
+.past-hero .nav a { color: var(--ink-2); }
+.nav .btn { color: var(--night); }
+
+.burger {
+  display: none;
+  width: 44px; height: 44px;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  transition: transform .12s var(--press);
+}
+.burger span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--cream);
+  transition: transform .3s var(--ease), opacity .3s, background .4s;
+}
+.past-hero .burger span { background: var(--ink); }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── HERO ───────────────────────────────────────────────────── */
+
+/* The photograph is a portrait of two gift bags on the counter. The old build
+ * stretched it full width and held it under a veil reaching 96% black, which
+ * left the bags as a smudge. Here the type takes its own half of the split and
+ * the photograph is shown whole with nothing on top of it. */
+.hero { background: var(--night); border-bottom: 1px solid var(--line-d); }
+
+.hero-grid {
+  max-width: var(--wrap); margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: stretch;
+}
+
+.hero-copy {
+  padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 64px) clamp(56px, 7vw, 104px) var(--gutter);
+  display: flex; flex-direction: column; justify-content: center;
+  animation: rise 1s var(--ease) both;
+}
+.hero-copy h1 { margin: var(--s6) 0 var(--s5); color: var(--cream); }
+.hero-copy .lede { max-width: 460px; margin-bottom: var(--s8); }
+.hero-copy .btn-row { margin-bottom: var(--s7); }
+
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6);
+  padding-top: var(--s6);
+  border-top: 1px solid var(--line-d);
+  font-family: var(--label); font-size: var(--t-3xs);
+  letter-spacing: var(--track); text-transform: uppercase;
+  color: var(--cream-2);
+}
+
+.hero-photo { position: relative; min-height: 420px; overflow: hidden; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── TICKER ─────────────────────────────────────────────────── */
+
+/* Four claims, typography only, no photograph needed. Dandelion runs two of
+ * these at different speeds so the eye cannot lock onto the cycle. One slow
+ * strip does enough here. */
+.ticker {
+  background: var(--night-deep);
+  border-bottom: 1px solid var(--line-d);
+  overflow: hidden;
+  padding-block: var(--s4);
+}
+.tick-track {
+  display: flex; width: max-content;
+  animation: roll 64s linear infinite;
+}
+.tick-track span {
+  font-family: var(--label); font-size: var(--t-2xs);
+  letter-spacing: var(--track); text-transform: uppercase;
+  color: var(--cream-2);
+  padding-inline: var(--s7);
+  white-space: nowrap;
+}
+.tick-track span::after { content: "·"; color: var(--copper); margin-left: var(--s7); }
+@keyframes roll { to { transform: translateX(-50%); } }
+
+/* ── COLLECTION ─────────────────────────────────────────────── */
+
+/* No border, no shadow, no radius on a product card. All four reference sites
+ * agree on this. Separation comes from the gap and from one repeated 4:5 crop,
+ * so a dozen bars read as objects on a table. */
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--s11) var(--s8);
+}
+
+.product { display: flex; flex-direction: column; }
+
+.product-media {
+  aspect-ratio: 4 / 5;
+  background: var(--paper-alt);
+  overflow: hidden;
+  margin-bottom: var(--s5);
+}
+.product-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .7s var(--ease);
+}
+
+.product-top {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: var(--s3); margin-bottom: var(--s2);
+}
+.product-price { font-family: var(--label); font-size: var(--t-2xs); color: var(--copper-ink); }
+.product h3 { font-size: var(--t-2xl); margin-bottom: var(--s2); }
+.product p { font-size: var(--t-sm); line-height: 1.7; color: var(--ink-3); margin-bottom: var(--s4); }
+.product .arrow { color: var(--copper-ink); }
+
+.borrowed {
+  display: inline-block;
+  font-family: var(--label); font-size: var(--t-3xs);
+  letter-spacing: var(--track); text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: var(--s2);
+}
+
+.shelf {
+  margin-top: var(--s11);
+  padding-top: var(--s7);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--s7) var(--s8);
+}
+.chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
+.chip {
+  display: flex; align-items: baseline; gap: var(--s2);
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+  border: 1px solid var(--line-2);
+  padding: var(--s2) var(--s4);
+  min-height: 24px;
+}
+.chip b { font-family: var(--label); font-size: var(--t-3xs); font-weight: 400; color: var(--copper-ink); }
+.shelf-note { margin-top: var(--s4); font-size: var(--t-xs); color: var(--ink-3); }
+
+/* ── FARM ───────────────────────────────────────────────────── */
+
+.farm { display: grid; grid-template-columns: 1fr 1fr; }
+.farm-photo { position: relative; min-height: 520px; overflow: hidden; }
+.farm-photo img { width: 100%; height: 100%; object-fit: cover; }
+.farm-credit {
+  position: absolute; left: var(--s4); bottom: var(--s4);
+  background: rgba(13, 10, 10, .88);
+  padding: var(--s2) var(--s3);
+  font-family: var(--label); font-size: var(--t-3xs);
+  letter-spacing: var(--track); text-transform: uppercase;
+  color: var(--cream-2);
+}
+.farm-body { padding: var(--section) var(--gutter); }
+.farm-body h2 { margin: var(--s4) 0 var(--s6); }
+.farm-body .lede { margin-bottom: var(--s6); }
+
+.steps { margin-top: var(--s8); }
+.step {
+  display: flex; gap: var(--s6);
+  padding-block: var(--s5);
+  border-top: 1px solid var(--line-d);
+}
+.steps .step:last-child { border-bottom: 1px solid var(--line-d); }
+.step-n { font-family: var(--label); font-size: var(--t-xs); color: var(--copper); padding-top: 5px; }
+.step h3 { font-size: var(--t-xl); margin-bottom: var(--s1); }
+.step p { font-size: var(--t-sm); line-height: 1.7; }
+
+/* ── STORY ──────────────────────────────────────────────────── */
+
+.story-read { max-width: var(--read); margin: 0 auto var(--section-s); text-align: center; }
+.story-read h2 { margin: var(--s4) 0 var(--s6); }
+.story-read p + p { margin-top: var(--s5); }
+.story-read em {
+  font-family: var(--script); font-style: italic;
+  font-size: var(--t-xl); color: var(--copper-ink);
+}
+
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: var(--s5);
+}
+.card {
+  border: 1px solid var(--line-2);
+  padding: var(--s7) var(--s6);
+}
+.card h3 { font-size: var(--t-xl); margin: var(--s3) 0 var(--s2); }
+.card p { font-size: var(--t-sm); line-height: 1.7; color: var(--ink-3); }
+
+/* ── GIFTING ────────────────────────────────────────────────── */
+
+.gifting { background: var(--blush); }
+.gifting .label { color: var(--copper-ink); }
+.gift-intro { text-align: center; max-width: 600px; margin: 0 auto var(--s9); }
+.gift-intro h2 { margin: var(--s4) 0 var(--s4); }
+.gift-intro p { color: var(--ink-2); }
+
+.steps-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: var(--s6); margin-bottom: var(--s6);
+}
+.gift-step { background: #FFFFFF; padding: var(--s8) var(--s7); }
+.gift-step h3 { font-size: var(--t-2xl); margin: var(--s4) 0 var(--s3); }
+.gift-step p { font-size: var(--t-sm); line-height: 1.75; color: var(--ink-2); }
+
+.gift-terms {
+  display: flex; flex-wrap: wrap; gap: var(--s3) var(--s7);
+  margin-bottom: var(--s9);
+  font-family: var(--label); font-size: var(--t-2xs);
+  letter-spacing: var(--track); text-transform: uppercase;
+  color: var(--copper-ink);
+}
+
+.inquire {
+  background: var(--night);
+  padding: clamp(28px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+.inquire h3 { font-size: clamp(24px, 3vw, 32px); color: var(--cream); margin-bottom: var(--s3); }
+.inquire p { font-size: var(--t-base); color: var(--cream-2); margin-bottom: var(--s6); }
+.inquire-links { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; }
+.inquire-links a {
+  font-size: var(--t-xs); letter-spacing: var(--track); text-transform: uppercase;
+  color: var(--blush-lit); min-height: 24px; display: flex; align-items: center;
+}
+
+.form { display: flex; flex-direction: column; gap: var(--s3); }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); }
+.form input, .form textarea {
+  background: transparent;
+  border: 1px solid var(--line-d2);
+  border-radius: 0;
+  padding: var(--s4);
+  color: var(--cream);
+  font-size: var(--t-sm); font-weight: 300;
+  transition: border-color .25s;
+}
+.form textarea { resize: vertical; min-height: 96px; }
+/* The page placeholder colour is an ink for the light ground and reads at 2.3
+ * against the near black this form sits on. */
+.form ::placeholder, .form input::placeholder, .form textarea::placeholder { color: var(--cream-2); }
+.form input:focus, .form textarea:focus { outline: none; border-color: var(--blush-lit); }
+.form .btn { width: 100%; }
+
+/* ── ORDERING ───────────────────────────────────────────────── */
+
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--s8);
+}
+.col h3 { font-size: var(--t-xl); margin: var(--s4) 0 var(--s3); }
+.col p { font-size: var(--t-sm); line-height: 1.8; color: var(--ink-3); }
+
+/* ── WHOLESALE ──────────────────────────────────────────────── */
+
+.wholesale { background: var(--paper-alt); }
+.wholesale-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+.wholesale h2 { margin: var(--s4) 0 var(--s5); }
+.wholesale .lede { margin-bottom: var(--s7); }
+
+/* Two by two. Left to auto-fit these four landed three across with a dead cell
+ * beside the fourth, and an empty cell in a hairline grid reads as a mistake. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px; background: var(--line-2);
+}
+@media (max-width: 400px) { .stats { grid-template-columns: 1fr; } }
+.stat { background: var(--paper-alt); padding: var(--s6); }
+/* The box is given the height of the tallest figure so a short word does not
+ * float above the line the numbers sit on. */
+.stat-figure {
+  font-family: var(--display); font-size: var(--t-2xl); color: var(--copper-ink);
+  display: flex; align-items: flex-end; min-height: 52px;
+  margin-bottom: var(--s2);
+}
+.stat p { font-size: var(--t-xs); line-height: 1.7; color: var(--ink-3); }
+
+/* ── VISIT ──────────────────────────────────────────────────── */
+
+.visit { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.visit-photo { min-height: 460px; overflow: hidden; }
+.visit-photo img { width: 100%; height: 100%; object-fit: cover; }
+.visit-body { padding: var(--section) var(--gutter); display: flex; flex-direction: column; justify-content: center; }
+.visit-body h2 { margin: var(--s4) 0 var(--s6); }
+.visit-body .lede { margin-bottom: var(--s8); }
+.visit-facts { display: flex; flex-direction: column; gap: var(--s6); margin-bottom: var(--s7); }
+.visit-facts div p { font-family: var(--label); font-size: var(--t-xs); line-height: 1.8; color: var(--ink-2); margin-top: var(--s2); }
+.visit-facts small { color: var(--ink-3); font-size: var(--t-xs); }
+.visit iframe { width: 100%; height: 200px; border: 1px solid var(--line-2); filter: grayscale(.3) contrast(1.04); }
+
+/* ── INSTAGRAM ──────────────────────────────────────────────── */
+
+.gram-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s6); flex-wrap: wrap; margin-bottom: var(--s7); }
+.gram-head h2 { font-size: var(--t-2xl); }
+.gram {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--s3);
+}
+.gram a { aspect-ratio: 1; overflow: hidden; display: block; background: var(--paper-alt); }
+.gram img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+
+.site-foot { background: var(--night-deep); color: var(--cream-2); padding-block: var(--section-s) var(--s8); }
+.foot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: var(--s8);
+  padding-bottom: var(--s8);
+  border-bottom: 1px solid var(--line-d);
+}
+.foot-brand { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s5); }
+.foot-brand img { width: 38px; height: 38px; border-radius: 50%; }
+.foot-brand span { font-size: var(--t-base); letter-spacing: .36em; color: var(--cream); }
+.foot-tag { font-family: var(--script); font-style: italic; font-size: var(--t-xl); color: var(--copper); margin-bottom: var(--s3); }
+.site-foot p { font-size: var(--t-xs); color: var(--cream-2); }
+.foot-col { display: flex; flex-direction: column; gap: var(--s1); }
+.foot-col a, .foot-col p {
+  font-size: var(--t-sm); color: var(--cream-2);
+  min-height: 24px; display: flex; align-items: center;
+  transition: color .25s;
+}
+.foot-col .label { margin-bottom: var(--s2); }
+.foot-hours { font-size: var(--t-sm); line-height: 1.8; color: var(--cream-2); }
+.foot-legal {
+  padding-top: var(--s6);
+  display: flex; flex-wrap: wrap; gap: var(--s2) var(--s7);
+  font-family: var(--label); font-size: var(--t-3xs);
+  letter-spacing: var(--track); text-transform: uppercase;
+  color: var(--cream-2);
+}
+
+/* ── HOVER ──────────────────────────────────────────────────── */
+
+/* Everything that reacts to a hover, kept away from touch screens. A finger tap
+ * counts as a hover, so on a phone a tapped card stayed lit until something
+ * else was tapped. */
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover              { color: var(--blush-lit); }
+  .past-hero .nav a:hover   { color: var(--copper-ink); }
+  .btn.btn-copper:hover     { background: #D8A57C; color: var(--night); }
+  .btn.btn-dark:hover       { background: var(--copper-ink); color: var(--paper); }
+  .btn.btn-blush:hover      { background: #F7DCDC; color: var(--night); }
+  .btn.btn-ghost:hover      { border-color: var(--blush-lit); color: var(--blush-lit); }
+  .btn.btn-ghost-ink:hover  { border-color: var(--copper-ink); color: var(--copper-ink); }
+  .product:hover .product-media img { transform: scale(1.045); }
+  .product:hover .arrow     { color: var(--ink); }
+  .gram a:hover img         { transform: scale(1.045); }
+  .chip:hover               { border-color: var(--copper-ink); color: var(--ink); }
+  .inquire-links a:hover    { color: #F7DCDC; }
+  .foot-col a:hover         { color: var(--blush-lit); }
+  .arrow:hover              { color: var(--ink); }
+  .on-dark .arrow:hover     { color: var(--cream); }
+}
+
+/* ── PRESS ──────────────────────────────────────────────────── */
+
+/* Outside the hover query, so a tap is acknowledged on a phone. A full width
+ * row scaled by three per cent looks broken rather than pressed, so it gets
+ * a tenth of that. */
+.btn:active, .burger:active, .chip:active { transform: scale(.97); }
+.product, .card, .gift-step, .stat { transition: transform .16s var(--press); }
+.product:active, .card:active, .gift-step:active, .stat:active { transform: scale(.994); }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .burger { display: flex; }
+  .nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--night);
+    border-bottom: 1px solid var(--line-d);
+    padding: var(--s2) var(--gutter) var(--s6);
+    display: none;
+  }
+  .past-hero .nav { background: var(--paper); }
+  .nav.open { display: flex; }
+  .nav a {
+    padding-block: var(--s4);
+    border-top: 1px solid var(--line-d);
+    min-height: 44px; display: flex; align-items: center;
+  }
+  .past-hero .nav a { border-top-color: var(--line); }
+  .nav .btn { margin-top: var(--s4); text-align: center; border-top: 0; justify-content: center; }
+  .site-head { position: sticky; }
+  .head-inner { position: relative; }
+}
+
+@media (max-width: 900px) {
+  .hero-grid, .farm, .visit { grid-template-columns: 1fr; }
+  /* Shifted down from the desktop crop so the bags stay in frame rather than
+   * being cut across the logos. */
+  .hero-photo { min-height: 0; aspect-ratio: 4 / 3; order: -1; }
+  .hero-photo img { object-position: 50% 64%; }
+  .hero-copy { padding-inline: var(--gutter); }
+  .farm-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .visit-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .farm-body, .visit-body { padding-inline: var(--gutter); }
+}
+
+@media (max-width: 560px) {
+  .head { margin-bottom: var(--s8); }
+  .grid-products { gap: var(--s9) var(--s6); }
+  .btn { width: 100%; text-align: center; }
+  .btn-row { gap: var(--s2); }
+  .nav .btn { width: auto; }
+}
+
+/* ── REDUCED MOTION ─────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-copy { animation: none; }
+  .tick-track { animation: none; }
+  .btn:active, .burger:active, .chip:active,
+  .product:active, .card:active, .gift-step:active, .stat:active { transform: none; }
+  .product:hover .product-media img, .gram a:hover img { transform: none; }
+  * { transition-duration: .01ms !important; }
+}
+
+/* ── PRINT ──────────────────────────────────────────────────── */
+
+@media print {
+  .site-head, .ticker, .form, .gram, .visit iframe { display: none; }
+  body, .on-dark, .hero, .site-foot { background: #fff; color: #000; }
+}
