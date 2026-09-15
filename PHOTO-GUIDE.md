@@ -66,6 +66,32 @@ bottom left corner reading "Stock photograph. Ours goes here." The caption is
 there so nothing on the page claims to be your farm while it is not. It is
 removed in the same edit that puts your photograph in.
 
+### 4b. The four steps, one photograph each
+
+On the story page, the big picture beside the four steps changes when the step
+changes. Three of the four are borrowed and carry the same caption.
+
+Save as, in this order:
+
+```
+assets/farm-harvest.jpg    01 Harvest
+assets/farm-ferment.jpg    02 Ferment and dry
+assets/farm-roast.jpg      03 Roast, winnow, grind
+```
+
+All three landscape, the same crop as shot 4.
+
+- **Harvest.** The knife against the trunk, or a cut pod in a hand. If you get
+  shot 4 with hands in it, one frame can serve both.
+- **Ferment and dry.** The wooden boxes with the beans in them, or the beans
+  out in the sun on the drying bed. Shoot down at them so the frame fills.
+- **Roast, winnow, grind.** The nibs coming out of the roaster, or the stone
+  grinder turning. If the grinder is running, a slower shutter blurs the wheel
+  and the rest stays sharp.
+
+Step 04 already uses your own photograph of the matcha bars out of the mould,
+so it carries no caption. Reshoot 5 replaces it there too.
+
 ### 5. Matcha, reshoot
 
 Save as `assets/products/matcha.jpg`, replacing the file already there

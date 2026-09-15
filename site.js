@@ -324,6 +324,7 @@
     if (!nav) return null;
     var tabs = $$("button", nav);
     var panes = $$(".step-pane");
+    var shots = $$(".farm-shot");
     var current = 0, held = 0, timer = 0;
 
     function show(i) {
@@ -334,6 +335,8 @@
         p.classList.toggle("on", n === i);
         if (n === i) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
       });
+      // The photograph is the step, so it changes with it.
+      shots.forEach(function (s, n) { s.classList.toggle("on", n === i); });
     }
 
     tabs.forEach(function (b, i) {

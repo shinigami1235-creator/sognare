@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400&family=IBM+Plex+Mono:wght@400&family=Cormorant+Garamond:ital,wght@1,300&display=swap">
-<link rel="stylesheet" href="../style.css?v=7a23a64b">
+<link rel="stylesheet" href="../style.css?v=b2547d35">
 
 <link rel="icon" href="../assets/site/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/site/icon-180.png">
@@ -94,21 +94,51 @@
 
 <!-- ── FARM ───────────────────────────────────────────────── -->
 <section class="farm on-dark" id="farm" data-ground="night">
-  <!-- PLACEHOLDER PHOTO. Replace with assets/farm-pods.jpg. See PHOTO-GUIDE.md. -->
-  <div class="farm-photo" data-placeholder="farm-pods" data-wipe>
-    <img src="https://images.unsplash.com/photo-1722699350336-b22f6a263499?auto=format&amp;fit=crop&amp;w=1200&amp;q=75"
-         srcset="https://images.unsplash.com/photo-1722699350336-b22f6a263499?auto=format&amp;fit=crop&amp;q=75&amp;w=700 700w,
-                 https://images.unsplash.com/photo-1722699350336-b22f6a263499?auto=format&amp;fit=crop&amp;q=75&amp;w=1200 1200w"
-         sizes="(max-width: 900px) 100vw, 50vw"
-         alt="A hand holding a ripe cacao pod on the tree" loading="lazy">
-    <p class="farm-credit">Stock photograph. Ours goes here.</p>
+  <!-- One photograph per step. The tabs below drive it, so the picture is the
+       step rather than a decoration sitting next to it.
+       PLACEHOLDER PHOTOS 01 to 03. Replace with assets/farm-harvest.jpg,
+       farm-ferment.jpg and farm-roast.jpg. See PHOTO-GUIDE.md. -->
+  <div class="farm-photo" id="farm-photo" data-wipe>
+    <figure class="farm-shot on" data-placeholder="farm-harvest">
+      <img src="https://images.unsplash.com/photo-1722699350336-b22f6a263499?auto=format&amp;fit=crop&amp;w=1200&amp;q=75"
+           srcset="https://images.unsplash.com/photo-1722699350336-b22f6a263499?auto=format&amp;fit=crop&amp;q=75&amp;w=700 700w,
+                   https://images.unsplash.com/photo-1722699350336-b22f6a263499?auto=format&amp;fit=crop&amp;q=75&amp;w=1200 1200w"
+           sizes="(max-width: 900px) 100vw, 50vw"
+           alt="A hand holding a ripe cacao pod on the tree">
+      <figcaption class="farm-credit">Stock photograph. Ours goes here.</figcaption>
+    </figure>
+    <figure class="farm-shot" data-placeholder="farm-ferment">
+      <img src="https://images.unsplash.com/photo-1781453640970-9056af84b444?auto=format&amp;fit=crop&amp;w=1200&amp;q=75"
+           srcset="https://images.unsplash.com/photo-1781453640970-9056af84b444?auto=format&amp;fit=crop&amp;q=75&amp;w=700 700w,
+                   https://images.unsplash.com/photo-1781453640970-9056af84b444?auto=format&amp;fit=crop&amp;q=75&amp;w=1200 1200w"
+           sizes="(max-width: 900px) 100vw, 50vw"
+           alt="Cacao beans spread out to dry under a roof" loading="lazy">
+      <figcaption class="farm-credit">Stock photograph. Ours goes here.</figcaption>
+    </figure>
+    <figure class="farm-shot" data-placeholder="farm-roast">
+      <img src="https://images.unsplash.com/photo-1545567724-9b16e57c906d?auto=format&amp;fit=crop&amp;w=1200&amp;q=75"
+           srcset="https://images.unsplash.com/photo-1545567724-9b16e57c906d?auto=format&amp;fit=crop&amp;q=75&amp;w=700 700w,
+                   https://images.unsplash.com/photo-1545567724-9b16e57c906d?auto=format&amp;fit=crop&amp;q=75&amp;w=1200 1200w"
+           sizes="(max-width: 900px) 100vw, 50vw"
+           alt="Roasted cacao beans in a heap" loading="lazy">
+      <figcaption class="farm-credit">Stock photograph. Ours goes here.</figcaption>
+    </figure>
+    <figure class="farm-shot">
+      <img src="../assets/products/matcha.jpg"
+           alt="Matcha chocolate bars fresh off the mould" width="900" height="1135" loading="lazy">
+    </figure>
   </div>
 
+  <!-- Two blocks rather than one, so a narrow screen can put the photograph
+       between them and keep it beside the steps that drive it. -->
   <div class="farm-body rise-group">
+    <div class="farm-intro">
     <span class="label label-blush rise"><span>Our cacao farm &middot; Cabatuan</span></span>
     <h2 class="rise"><span style="--i:1">Our family has farmed cacao here for years</span></h2>
     <p class="lede" data-reveal style="--i:3">When we sell more than the farm can supply we buy from farms nearby in Panay and pay them properly for it.</p>
+    </div>
 
+    <div class="farm-steps">
     <div class="step-nav" id="step-nav" role="tablist" aria-label="How the chocolate is made" data-reveal style="--i:4">
       <button type="button" role="tab" id="tab-0" aria-controls="pane-0" aria-selected="true">01 Harvest</button>
       <button type="button" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="false">02 Ferment</button>
@@ -141,6 +171,7 @@
 
     <div class="btn-row" data-reveal style="--i:6">
       <a class="btn btn-ghost" href="https://m.me/Sognareph.ilo" target="_blank" rel="noopener"><span>Ask about a farm visit</span></a>
+    </div>
     </div>
   </div>
 </section>
@@ -210,6 +241,6 @@
 
 
 
-<script src="../site.js?v=fdc0ccb1" defer></script>
+<script src="../site.js?v=f3118d1d" defer></script>
 </body>
 </html>

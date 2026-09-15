@@ -685,8 +685,17 @@ dialog.sheet::backdrop { background: rgba(13, 10, 10, .62); backdrop-filter: blu
  * worth keeping and the trap is not, so the section is an ordinary height and
  * the steps advance on a timer and on a click, with nothing tied to scroll. */
 .farm { background: var(--night); display: grid; grid-template-columns: 1fr 1fr; }
-.farm-photo { position: relative; overflow: hidden; min-height: 520px; }
-.farm-photo img { width: 100%; height: 100%; object-fit: cover; }
+.farm-photo { position: relative; overflow: hidden; min-height: 520px; background: var(--night-deep); }
+.farm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* One shot per step, stacked. The outgoing one holds its place while the
+ * incoming one settles out of a slow push in, so the swap reads as the same
+ * camera moving rather than two pictures cutting. */
+.farm-shot {
+  position: absolute; inset: 0; margin: 0;
+  opacity: 0; transform: scale(1.07);
+  transition: opacity .7s var(--ease), transform 1.2s var(--ease);
+}
+.farm-shot.on { opacity: 1; transform: none; }
 .farm-credit {
   position: absolute; left: var(--s4); bottom: var(--s4); z-index: 2;
   background: rgba(13, 10, 10, .88); padding: var(--s2) var(--s3);
@@ -716,6 +725,12 @@ dialog.sheet::backdrop { background: rgba(13, 10, 10, .62); backdrop-filter: blu
 }
 .step-nav button[aria-selected="true"] { color: var(--cream); }
 .step-nav button[aria-selected="true"]::after { transform: scaleX(1); }
+/* Four across at 390px puts every label on two ragged lines. Two by two keeps
+ * all four in view, on one line each, at a thumb-sized target. */
+@media (max-width: 560px) {
+  .step-nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s5); }
+  .step-nav button { min-height: 48px; font-size: var(--t-2xs); }
+}
 
 /* The panes are stacked so the block does not change height as they swap. The
  * hidden ones carry the `hidden` attribute as well, so a screen reader is not
@@ -1016,8 +1031,15 @@ dialog.sheet::backdrop { background: rgba(13, 10, 10, .62); backdrop-filter: blu
   .hero-scroll { display: none; }
   .visit-photo { min-height: 0; aspect-ratio: 4 / 3; }
   .visit-body { padding-inline: var(--gutter); }
-  .farm-photo { min-height: 0; aspect-ratio: 4 / 3; }
-  .farm-body { padding-inline: var(--gutter); }
+
+  /* Stacked, the photograph would sit above the heading and be gone by the
+   * time you reach the tabs that change it. So the column runs heading,
+   * photograph, tabs, and the picture is beside your thumb where it belongs. */
+  .farm { display: flex; flex-direction: column; }
+  .farm-body { display: contents; }
+  .farm-intro { order: 1; padding: var(--section) var(--gutter) var(--s7); }
+  .farm-photo { order: 2; min-height: 0; aspect-ratio: 4 / 3; }
+  .farm-steps { order: 3; padding: var(--s8) var(--gutter) var(--section); }
   /* The photograph leads on a phone whichever side it sits on at desktop. */
   .strip-photo, .strip-flip .strip-photo { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
   .strip-body { padding-inline: var(--gutter); }
@@ -1076,5 +1098,7 @@ dialog.sheet::backdrop { background: rgba(13, 10, 10, .62); backdrop-filter: blu
   body, .on-dark, .hero, .site-foot, .farm, .strip { background: #fff; color: #000; }
   .on-dark h1, .on-dark h2, .on-dark h3, .on-dark p { color: #000; }
   .step-pane { position: static; opacity: 1; transform: none; }
+  .farm-shot:not(.on) { display: none; }
+  .farm-shot.on { position: static; opacity: 1; transform: none; }
   .swipe { overflow: visible; flex-wrap: wrap; }
 }
