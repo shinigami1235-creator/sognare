@@ -251,6 +251,19 @@ body.cursor-on .cursor-pod { opacity: 1; }
   html, body, body *, body *::before, body *::after { cursor: none !important; }
 }
 
+/* Between one page and the next there is a moment with no page on screen, and
+ * the browser draws its own arrow in it. This keeps the page you are leaving
+ * painted until the next one is ready, so there is no gap for it to appear in.
+ * Chrome does the transition, everything else ignores these two rules and
+ * navigates the ordinary way. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: .32s; animation-timing-function: var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
 /* Both scale about the tip, so the point never leaves the thing it is on. */
 .cursor-pod.over .pod-art { transform: rotate(-20deg) scale(1.18); }
 .cursor-pod.read .pod-art { transform: rotate(-28deg) scale(1.45); }
