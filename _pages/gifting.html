@@ -50,13 +50,14 @@
           <a href="mailto:sognare.iloph@gmail.com">Email sognare.iloph@gmail.com <i>&rarr;</i></a>
         </div>
       </div>
-      <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form class="form" id="inquiry" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
         <div class="form-row">
           <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
           <input type="email" name="email" placeholder="Email" aria-label="Email" required>
         </div>
         <textarea name="message" rows="3" placeholder="Occasion, quantity, and when you need it" aria-label="Occasion, quantity, and when you need it" required></textarea>
         <button class="btn btn-copper" type="submit"><span>Send my inquiry</span></button>
+        <p class="form-status" id="inquiry-status" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
   </div>

@@ -87,6 +87,12 @@
 
     document.addEventListener("pointermove", function (e) {
       mx = e.clientX; my = e.clientY; queue();
+      // Any move puts the pod back. A stray leave event, from crossing the map
+      // iframe or from the page reflowing, used to strand the page with no
+      // cursor drawn on it at all until the next real leave and enter.
+      if (!document.body.classList.contains("cursor-on")) {
+        document.body.classList.add("cursor-on");
+      }
     }, { passive: true });
 
     document.addEventListener("pointerover", function (e) {
@@ -99,8 +105,13 @@
       label.textContent = read ? "Look" : "";
     });
 
-    document.addEventListener("pointerleave", function () { document.body.classList.remove("cursor-on"); });
-    document.addEventListener("pointerenter", function () { document.body.classList.add("cursor-on"); });
+    // Only a real departure hides it: another window taking focus, or the
+    // pointer going out through the edge of the viewport.
+    function hide() { document.body.classList.remove("cursor-on"); }
+    addEventListener("blur", hide);
+    document.documentElement.addEventListener("mouseleave", function (e) {
+      if (!e.relatedTarget) hide();      // null means it left the window
+    });
   })();
 
   /* ══ 3. MENU ════════════════════════════════════════════════ */
@@ -409,6 +420,53 @@
       }
     }
   }
+
+  /* ══ 9b. THE INQUIRY FORM ═══════════════════════════════════ */
+
+  (function inquiry() {
+    var form = $("#inquiry");
+    if (!form) return;
+    var status = $("#inquiry-status");
+    var live = form.action.indexOf("YOUR_FORM_ID") === -1;
+
+    function say(text, bad) {
+      status.innerHTML = text;
+      status.classList.toggle("bad", !!bad);
+      status.hidden = false;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // No Formspree id yet. Sending would hand the page to a 404 and lose
+      // what they typed, so say where to send it instead.
+      if (!live) {
+        say('The form is not connected yet. Send the same thing to ' +
+            '<a href="https://m.me/Sognareph.ilo" target="_blank" rel="noopener">Messenger</a> ' +
+            'or <a href="mailto:sognare.iloph@gmail.com">sognare.iloph@gmail.com</a> ' +
+            'and we will pick it up there.', true);
+        return;
+      }
+
+      form.classList.add("sending");
+      say("Sending.");
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      }).then(function (r) {
+        form.classList.remove("sending");
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        say("Sent. We will reply on Messenger or by email.");
+      }).catch(function () {
+        form.classList.remove("sending");
+        say('That did not send. Try ' +
+            '<a href="https://m.me/Sognareph.ilo" target="_blank" rel="noopener">Messenger</a> ' +
+            'or <a href="mailto:sognare.iloph@gmail.com">sognare.iloph@gmail.com</a>.', true);
+      });
+    });
+  })();
 
   function queueScroll() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
 

@@ -112,8 +112,32 @@ button, input, textarea, select { font: inherit; }
 ::selection { background: var(--blush-lit); color: var(--night); }
 ::placeholder { color: var(--ink-3); opacity: 1; }
 
+/* The parts of the page the browser draws rather than the stylesheet. Left
+ * alone they arrive in Chrome's grey, which belongs to no design here. */
+html { scrollbar-color: var(--copper) var(--night-deep); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--night-deep); }
+::-webkit-scrollbar-thumb { background: #4A3527; }
+::-webkit-scrollbar-thumb:hover { background: var(--copper); }
+a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+/* Figures that sit in a column line up on the digit, not on the glyph width. */
+.stat-figure, .product-price, .chip b, .filter-count, .box-count {
+  font-variant-numeric: tabular-nums;
+}
+/* An anchor used to land with the heading tucked under the fixed header. */
+section[id], .product[id], .inquire[id] { scroll-margin-top: clamp(120px, 14vw, 140px); }
+
 :focus-visible { outline: 2px solid var(--copper-ink); outline-offset: 3px; }
-.on-dark :focus-visible, .site-foot :focus-visible { outline-color: var(--blush-lit); }
+/* Copper ink is a ring for the ivory pages. On a near black panel it reads at
+ * about 2.4 to 1, which is not a focus indicator. Every dark block that holds
+ * something you can tab to gets the blush ring instead, whether or not it
+ * carries the on-dark class. */
+.on-dark :focus-visible,
+.site-foot :focus-visible,
+.site-head:not(.past-hero) :focus-visible,
+.skip:focus-visible,
+.box-bar :focus-visible,
+.inquire :focus-visible { outline-color: var(--blush-lit); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -214,7 +238,18 @@ button, input, textarea, select { font: inherit; }
 .cursor-pod .pod-stem { fill: none; stroke: var(--copper); stroke-width: 1.6; stroke-linecap: round; }
 
 body.cursor-on .cursor-pod { opacity: 1; }
-body.cursor-on, body.cursor-on * { cursor: none; }
+
+/* The arrow goes away in CSS, not in JS. Waiting for the script meant the real
+ * cursor was drawn for as long as the page took to load, which is exactly when
+ * you are moving the mouse. The condition here is the same one the script
+ * checks before it draws the pod, so the two can never disagree.
+ *
+ * !important is load bearing. Every button and link sets cursor: pointer from
+ * a selector that outranks this one, which is why a finger turned up on top of
+ * the pod over the four steps, the filter and every button on the site. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html, body, body *, body *::before, body *::after { cursor: none !important; }
+}
 
 /* Both scale about the tip, so the point never leaves the thing it is on. */
 .cursor-pod.over .pod-art { transform: rotate(-20deg) scale(1.18); }
@@ -800,7 +835,23 @@ dialog.sheet::backdrop { background: rgba(13, 10, 10, .62); backdrop-filter: blu
   transition: border-color .25s;
 }
 .form textarea { resize: vertical; min-height: 96px; }
-.form input:focus, .form textarea:focus { outline: none; border-color: var(--blush-lit); }
+.form input, .form textarea { caret-color: var(--blush-lit); }
+/* The border tint is for the mouse. The ring is for the keyboard, and it was
+ * being switched off along with it, which left no way to see where you were
+ * in the form by tabbing. */
+.form input:focus, .form textarea:focus { border-color: var(--blush-lit); }
+.form input:focus:not(:focus-visible),
+.form textarea:focus:not(:focus-visible) { outline: none; }
+
+/* Sending, sent, and could not send. The form used to hand the page over to
+ * another site and say nothing on the way. */
+.form-status {
+  font-size: var(--t-sm); line-height: 1.7; color: var(--cream-2);
+  border-left: 1px solid var(--copper); padding-left: var(--s4);
+}
+.form-status a { color: var(--blush-lit); text-decoration: underline; }
+.form-status.bad { border-left-color: var(--blush-lit); color: var(--cream); }
+.form.sending .btn { opacity: .55; pointer-events: none; }
 .form ::placeholder, .form input::placeholder, .form textarea::placeholder { color: var(--cream-2); }
 .form .btn { width: 100%; }
 

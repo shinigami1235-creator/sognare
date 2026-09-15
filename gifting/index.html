@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400&family=IBM+Plex+Mono:wght@400&family=Cormorant+Garamond:ital,wght@1,300&display=swap">
-<link rel="stylesheet" href="../style.css?v=b2547d35">
+<link rel="stylesheet" href="../style.css?v=cb7ca421">
 
 <link rel="icon" href="../assets/site/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/site/icon-180.png">
@@ -112,13 +112,14 @@
           <a href="mailto:sognare.iloph@gmail.com">Email sognare.iloph@gmail.com <i>&rarr;</i></a>
         </div>
       </div>
-      <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form class="form" id="inquiry" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
         <div class="form-row">
           <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
           <input type="email" name="email" placeholder="Email" aria-label="Email" required>
         </div>
         <textarea name="message" rows="3" placeholder="Occasion, quantity, and when you need it" aria-label="Occasion, quantity, and when you need it" required></textarea>
         <button class="btn btn-copper" type="submit"><span>Send my inquiry</span></button>
+        <p class="form-status" id="inquiry-status" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
   </div>
@@ -210,6 +211,6 @@
 
 
 
-<script src="../site.js?v=f3118d1d" defer></script>
+<script src="../site.js?v=60ee4934" defer></script>
 </body>
 </html>

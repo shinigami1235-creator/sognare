@@ -259,6 +259,26 @@ def strings_from_html(path):
     return out
 
 
+JS_STRING = re.compile(r'"((?:[^"\\\n]|\\.){12,})"')
+
+
+def strings_from_js(path):
+    """Text the script writes into the page. These are read by a visitor the
+    same as anything in the markup, and they were escaping the check because
+    they do not live in an HTML file."""
+    out = []
+    for i, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+        if line.lstrip().startswith(("//", "*", "/*")):
+            continue
+        for m in JS_STRING.finditer(line):
+            s = m.group(1)
+            if re.search(r"[<>{}]|^[.#\[]|querySelector|addEventListener", s):
+                continue          # a selector or a markup fragment, not prose
+            if " " in s:
+                out.append((i, html.unescape(s)))
+    return out
+
+
 def strings_from_md(path):
     out = []
     for i, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
@@ -275,7 +295,7 @@ def main():
     do_md = "--all" in sys.argv
     broken = selftest()
     files = sorted((SITE / "_pages").glob("*.html"))
-    files += [SITE / "_layout.html", SITE / "_parts" / "shop.html"]
+    files += [SITE / "_layout.html", SITE / "_parts" / "shop.html", SITE / "site.js"]
     if do_md:
         files += [SITE / "DEPLOY.md", SITE / "PHOTO-GUIDE.md"]
 
@@ -283,7 +303,12 @@ def main():
     for path in files:
         if not path.exists():
             continue
-        items = strings_from_md(path) if path.suffix == ".md" else strings_from_html(path)
+        if path.suffix == ".md":
+            items = strings_from_md(path)
+        elif path.suffix == ".js":
+            items = strings_from_js(path)
+        else:
+            items = strings_from_html(path)
         shown = False
         for line, text in items:
             if text in ALLOW:

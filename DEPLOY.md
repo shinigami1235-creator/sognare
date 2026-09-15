@@ -32,7 +32,8 @@ python lint.py
 python build.py
 ```
 
-`lint.py` reads every line a visitor sees and fails on the writing shapes
+`lint.py` reads every line a visitor sees, in the pages and in `site.js`, and
+fails on the writing shapes
 you have rejected before: em dashes, balanced state-declarations, negative
 parallelisms, demonstrative glosses, AI vocabulary, gerund tails. It checks
 itself against known-bad and known-good lines each run, so a rule cannot rot
@@ -86,7 +87,11 @@ and rebuild once both of those are real.
 
 The form needs a free account at https://formspree.io. It gives you an id that
 looks like `xyzabcde`, which replaces `YOUR_FORM_ID` in `_pages\gifting.html`.
-Until then the form looks fine and sends nowhere.
+
+Until you put that id in, pressing Send keeps what the visitor typed on screen
+and points them at Messenger and the email address instead of posting to a
+dead address. Putting the id in switches that off on its own, and the form
+starts sending, showing Sending, then Sent, without leaving the page.
 
 ## The pages
 
