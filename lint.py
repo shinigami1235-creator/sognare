@@ -157,6 +157,92 @@ def _copula(s):
     return bool(re.search(r"\b(serves as|stands as|represents a|features a|offers a|boasts)\b", s, re.I))
 
 
+# ── The verdict tail ────────────────────────────────────────────────────────
+# A description says what the thing is, then a short sentence is bolted on the
+# end that only passes judgement on it. Every one of these was rejected:
+#   "The kaitafi stays crisp."
+#   "Tart and sharp, and it finishes clean."
+#   "Smoky, and milder than the dark bars."
+#   "Bitter first, and the sweetness comes through behind it."
+# These were kept, because the second sentence carries a fact instead:
+#   "An Italian classic, learned in Asti."
+#   "The fruit is carandas, grown here in Iloilo."
+# So the test is not length. It is whether the tail is a taste word or a fact.
+SENSORY = (r"crisp|crispy|crunchy|smoky|smokey|bitter|sweet|sweeter|tart|sharp|"
+           r"rich|richer|smooth|creamy|silky|bright|clean|mild|milder|intense|"
+           r"delicate|buttery|nutty|fruity|floral|earthy|balanced|complex|"
+           r"velvety|luscious|decadent|indulgent|moreish|heavenly|divine|"
+           r"perfect|exquisite|unforgettable")
+STATIVE = (r"is|are|was|were|stays|stay|remains|remain|feels|feel|tastes|taste|"
+           r"finishes|finish|comes through|goes down|lingers")
+
+
+def tail_sentences(s):
+    """Every sentence after the first. An opening description is allowed to
+    use a taste word while it names the thing."""
+    parts = [p.strip() for p in SENT.findall(s) if p.strip()]
+    return parts[1:]
+
+
+@rule("openadj", "verdict tail. A sentence opening on a taste word is a judgement. Name what is in it, or stop.")
+def _openadj(s):
+    return any(re.match(r"(?:" + SENSORY + r")\b", t, re.I) for t in tail_sentences(s))
+
+
+@rule("verdicttail", "verdict tail. A taste word hung off a stative verb. Give the reader a new fact or end the description.")
+def _verdicttail(s):
+    pat = r"\b(?:" + STATIVE + r")\s+(?:\w+ly\s+)?(?:" + SENSORY + r")\b"
+    return any(re.search(pat, t, re.I) for t in tail_sentences(s))
+
+
+@rule("guarantee", "reassurance. Saying you handle it personally tells the reader nothing they can act on.")
+def _guarantee(s):
+    return bool(re.search(
+        r"\b(?:myself|personally|rest assured|you can be sure|we promise|we guarantee)\b|"
+        r"\bwe\s+\w+(?:\s+(?:it|them))?\s+ourselves\b", s, re.I))
+
+
+# Lines that must fail, and lines that must pass. A rule that stops matching
+# anything is worse than no rule, because the count still reads zero.
+KNOWN_BAD = [
+    "Pistachio paste and shredded kaitafi in white and milk chocolate. The kaitafi stays crisp.",
+    "Philippine cranberry in dark chocolate. Tart and sharp, and it finishes clean.",
+    "Roasted green tea in milk chocolate. Smoky, and milder than the dark bars.",
+    "Our own beans, roasted in small batches. Bitter first, and the sweetness comes through behind it.",
+    "Rolled by hand and turned in cacao powder we press ourselves.",
+    "Messages come to me and I answer them myself.",
+    "The farm came first and the training came after.",
+    "We ship nationwide, ensuring your chocolate arrives in perfect condition.",
+    "This is not just chocolate, it is a testament to our craft.",
+    "Our meticulous process is a seamless blend of tradition and innovation.",
+]
+KNOWN_GOOD = [
+    "Dark chocolate rolled up with broken biscuit and nuts, chilled, then cut into rounds. An Italian classic, learned in Asti.",
+    "Philippine cranberry in dark chocolate. The fruit is carandas, grown here in Iloilo.",
+    "We build every box to order.",
+    "Tuesday to Sunday, 10am to 6pm. Closed Mondays.",
+    "Come in, taste a few, take home what you like.",
+    "Cash works at the shop. GCash, Maya or a bank transfer covers anything we send out.",
+    "The wet beans sit in wooden boxes for five or six days and we turn them by hand.",
+]
+
+
+def selftest():
+    bad = 0
+    for line in KNOWN_BAD:
+        if not any(fn(line) for _, _, fn in RULES):
+            print("SELFTEST: nothing caught a known-bad line:\n  " + line)
+            bad += 1
+    for line in KNOWN_GOOD:
+        if line in ALLOW:
+            continue
+        hit = [n for n, _, fn in RULES if fn(line)]
+        if hit:
+            print("SELFTEST: %s fired on a known-good line:\n  %s" % (", ".join(hit), line))
+            bad += 1
+    return bad
+
+
 def strings_from_html(path):
     raw = path.read_text(encoding="utf-8")
     out = []
@@ -187,6 +273,7 @@ def strings_from_md(path):
 
 def main():
     do_md = "--all" in sys.argv
+    broken = selftest()
     files = sorted((SITE / "_pages").glob("*.html"))
     files += [SITE / "_layout.html", SITE / "_parts" / "shop.html"]
     if do_md:
@@ -212,8 +299,8 @@ def main():
                 print("  %-13s line %-4d %s%s" % (name, line, text[:96], extra))
                 print("  %-13s          %s" % ("", note))
                 hits += 1
-    print("\n%d hit(s)" % hits)
-    return 1 if hits else 0
+    print("\n%d hit(s), %d broken rule(s)" % (hits, broken))
+    return 1 if (hits or broken) else 0
 
 
 if __name__ == "__main__":

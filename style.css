@@ -420,25 +420,41 @@ h3 { font-size: var(--t-2xl); line-height: 1.22; }
 .past-hero .brand-name { color: var(--ink); }
 .past-hero .brand-sub  { color: var(--copper-ink); }
 
-.nav { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 28px); }
+.nav { display: flex; align-items: center; gap: clamp(15px, 1.9vw, 28px); }
 .nav a {
   position: relative;
-  display: inline-flex; align-items: center; min-height: 24px;
-  font-size: var(--t-xs); letter-spacing: var(--track); text-transform: uppercase;
-  color: var(--cream-2); white-space: nowrap; transition: color .3s;
+  display: inline-flex; align-items: center; min-height: 32px;
+  font-size: var(--t-sm); letter-spacing: var(--track); text-transform: uppercase;
+  color: var(--cream); white-space: nowrap; transition: color .3s;
 }
-/* A copper rule growing out from the middle of the word. */
+/* Each link sits on a faint rule of its own, so the four of them read as a row
+ * of controls rather than four loose words next to a pink button. */
+.nav a:not(.btn) { padding-bottom: 6px; }
+.nav a:not(.btn)::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: currentColor; opacity: .3;
+}
+/* Hover and the current page fill that rule in, in copper. */
 .nav a:not(.btn)::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
-  background: currentColor; transform: scaleX(0);
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: var(--copper); transform: scaleX(0); transform-origin: 0 50%;
   transition: transform .4s var(--ease);
 }
-.past-hero .nav a { color: var(--ink-2); }
+.past-hero .nav a { color: var(--ink); }
+.past-hero .nav a:not(.btn)::after { background: var(--copper-ink); }
 .nav .btn { color: var(--night); }
+/* A hairline between the four places to go and the one thing to do. It hangs
+ * off the last plain link, because .btn clips its own pseudo-elements. */
+.nav a:not(.btn):nth-last-of-type(2) {
+  border-right: 1px solid var(--line-d2);
+  padding-right: clamp(15px, 1.9vw, 28px);
+}
+.past-hero .nav a:not(.btn):nth-last-of-type(2) { border-right-color: var(--line-2); }
+.nav a:not(.btn):nth-last-of-type(2)::before,
+.nav a:not(.btn):nth-last-of-type(2)::after { right: clamp(15px, 1.9vw, 28px); }
 /* The page you are on keeps its rule drawn. */
-.nav a[aria-current="page"] { color: var(--cream); }
 .nav a[aria-current="page"]::after { transform: scaleX(1); }
-.past-hero .nav a[aria-current="page"] { color: var(--ink); }
+.nav a[aria-current="page"]::before { opacity: 0; }
 
 .burger {
   display: none; width: 44px; height: 44px;
@@ -919,9 +935,10 @@ dialog.sheet::backdrop { background: rgba(13, 10, 10, .62); backdrop-filter: blu
 /* ── HOVER ──────────────────────────────────────────────────── */
 
 @media (hover: hover) and (pointer: fine) {
-  .nav a:not(.btn):hover::after { transform: scaleX(1); }
-  .nav a:hover              { color: var(--blush-lit); }
-  .past-hero .nav a:hover   { color: var(--copper-ink); }
+  .nav a:not(.btn):hover::after  { transform: scaleX(1); }
+  .nav a:not(.btn):hover::before { opacity: 0; }
+  .nav a:not(.btn):hover         { color: var(--blush-lit); }
+  .past-hero .nav a:not(.btn):hover { color: var(--copper-ink); }
   .brand:hover img          { transform: rotate(-8deg) scale(1.06); }
 
   .btn:hover::after         { transform: scaleY(1); }
@@ -980,8 +997,13 @@ dialog.sheet::backdrop { background: rgba(13, 10, 10, .62); backdrop-filter: blu
   .past-hero .nav { background: var(--paper); }
   .nav.open { display: flex; }
   .nav a { padding-block: var(--s4); border-top: 1px solid var(--line-d); min-height: 44px; }
+  .nav a:not(.btn) { padding-bottom: var(--s4); }
+  /* The drawer already separates the rows. Drop the per-link rule. */
+  .nav a:not(.btn)::before, .nav a:not(.btn)::after { display: none; }
+  .nav a:not(.btn):nth-last-of-type(2) { border-right: 0; padding-right: 0; }
   .past-hero .nav a { border-top-color: var(--line); }
-  .nav .btn { margin-top: var(--s4); text-align: center; border-top: 0; justify-content: center; }
+  .nav .btn { margin: var(--s4) 0 0; text-align: center; border-top: 0; justify-content: center; }
+  .nav .btn::before { display: none; }
 }
 
 /* Below this the pinned sections become ordinary stacked ones. Pinning a
