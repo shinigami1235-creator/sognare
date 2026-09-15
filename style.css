@@ -180,42 +180,55 @@ button, input, textarea, select { font: inherit; }
 
 /* ── CURSOR ─────────────────────────────────────────────────── */
 
-/* A cacao pod for a pointer. The dot is the real hit point and the pod hangs
- * off it, lagging, so the pod can be large enough to read as a pod without
- * making it hard to aim. */
-.cursor-dot, .cursor-pod {
+/* The pod is the pointer. Its tip sits exactly on the hot spot and everything
+ * else hangs down and to the right, the way an arrow cursor does, so the pod
+ * is what you aim with. The negative margin puts the tip of the drawing, at
+ * (17, 2) in a 34 by 46 box, on the pointer coordinate, and the rotation turns
+ * about that same point so the tip stays planted while the body swings. */
+.cursor-pod {
   position: fixed; top: 0; left: 0; z-index: 200;
   pointer-events: none; opacity: 0; transition: opacity .3s;
+  width: 34px; height: 46px;
+  margin: -2px 0 0 -17px;
 }
-.cursor-dot {
-  width: 4px; height: 4px; border-radius: 50%;
-  background: var(--copper); margin: -2px 0 0 -2px;
-}
-.cursor-pod { width: 34px; height: 46px; margin: -23px 0 0 -17px; }
+/* Negative, so the body swings right and down off the tip the way an arrow
+ * cursor does. A positive angle rotates it the other way, which puts the pod
+ * to the left of the point it is aiming at. */
 .cursor-pod .pod-art {
   width: 100%; height: 100%;
-  transform: rotate(-16deg); transform-origin: 50% 50%;
+  transform: rotate(-20deg);
+  transform-origin: 50% 4.35%;
   transition: transform .4s var(--ease);
 }
-.cursor-pod svg { width: 100%; height: 100%; display: block; overflow: visible; }
+/* Copper on a gold wrapper is copper on gold, so the pod carries its own
+ * edge and reads on any photograph. */
+.cursor-pod svg {
+  width: 100%; height: 100%; display: block; overflow: visible;
+  filter: drop-shadow(0 1px 2px rgba(13, 10, 10, .6));
+}
 .cursor-pod .pod-body {
-  fill: rgba(192, 138, 94, .18); stroke: var(--copper); stroke-width: 1.4;
-  transition: fill .35s;
+  fill: rgba(20, 16, 15, .55); stroke: var(--copper); stroke-width: 1.6;
+  transition: fill .35s, stroke .35s;
 }
 .cursor-pod .pod-rib  { fill: none; stroke: var(--copper); stroke-width: 1; opacity: .5; transition: opacity .35s, stroke .35s; }
 .cursor-pod .pod-stem { fill: none; stroke: var(--copper); stroke-width: 1.6; stroke-linecap: round; }
 
-body.cursor-on .cursor-dot, body.cursor-on .cursor-pod { opacity: 1; }
+body.cursor-on .cursor-pod { opacity: 1; }
 body.cursor-on, body.cursor-on * { cursor: none; }
 
-.cursor-pod.over .pod-art { transform: rotate(-16deg) scale(1.2); }
-.cursor-pod.read .pod-art { transform: rotate(6deg) scale(1.42); }
-.cursor-pod.read .pod-body { fill: rgba(192, 138, 94, .92); }
-.cursor-pod.read .pod-rib  { stroke: var(--night); opacity: .38; }
+/* Both scale about the tip, so the point never leaves the thing it is on. */
+.cursor-pod.over .pod-art { transform: rotate(-20deg) scale(1.18); }
+.cursor-pod.read .pod-art { transform: rotate(-28deg) scale(1.45); }
+/* The fill stays dark in every state. Filling it copper made the pod vanish
+ * against a gold wrapper, which is the photograph it sits on most often. */
+.cursor-pod.read .pod-body { fill: rgba(13, 10, 10, .82); stroke-width: 1.8; }
+.cursor-pod.read .pod-rib  { opacity: .75; }
 
 .pod-label {
   position: absolute; top: 100%; left: 50%;
-  transform: translate(-50%, 4px);
+  transform: translate(-20%, 14px);
+  padding: 3px 7px;
+  background: rgba(13, 10, 10, .88);
   font-family: var(--label); font-size: 9px;
   letter-spacing: var(--track); text-transform: uppercase;
   color: var(--copper); white-space: nowrap;
@@ -1009,7 +1022,7 @@ dialog.sheet::backdrop { background: rgba(13, 10, 10, .62); backdrop-filter: blu
 
   #loader { display: none !important; }
   #grain, #vignette { display: none; }
-  .cursor-dot, .cursor-pod { display: none; }
+  .cursor-pod { display: none; }
   body.cursor-on, body.cursor-on * { cursor: auto; }
 
   .tick-a, .tick-b { animation: none; }
@@ -1037,8 +1050,7 @@ dialog.sheet::backdrop { background: rgba(13, 10, 10, .62); backdrop-filter: blu
 
 @media print {
   .site-head, .ticker, .form, iframe, #grain, #vignette,
-  #loader, .progress, .box-bar, .filter, .skip,
-  .cursor-dot, .cursor-pod { display: none; }
+  #loader, .progress, .box-bar, .filter, .skip, .cursor-pod { display: none; }
   body, .on-dark, .hero, .site-foot, .farm, .strip { background: #fff; color: #000; }
   .on-dark h1, .on-dark h2, .on-dark h3, .on-dark p { color: #000; }
   .step-pane { position: static; opacity: 1; transform: none; }

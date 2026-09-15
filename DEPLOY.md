@@ -25,11 +25,19 @@ straight into one of them is gone on the next build.
 | A page title or description | the `PAGES` list near the top of `build.py` |
 | The gift box bar and the bar detail panel | `_parts\shop.html` |
 
-Then run this in the site folder:
+Then run these two in the site folder:
 
 ```
+python lint.py
 python build.py
 ```
+
+`lint.py` reads every line a visitor sees and fails on the writing shapes
+you have rejected before: em dashes, balanced state-declarations, negative
+parallelisms, demonstrative glosses, AI vocabulary, gerund tails. It checks
+itself against known-bad and known-good lines each run, so a rule cannot rot
+into one that matches nothing. A line it flags that is actually right goes in
+the ALLOW list at the top of the file, with the reason written next to it.
 
 It rewrites the pages and puts a fresh content hash in the addresses of the
 stylesheet and the script, so a browser holding an old copy fetches the new one

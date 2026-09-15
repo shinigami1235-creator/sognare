@@ -56,38 +56,32 @@
   (function cursor() {
     if (reduce || !fine) return;
 
-    var dot = document.createElement("div");
-    dot.className = "cursor-dot";
-
+    // Tip at the top of the box, at (17, 2), body hanging below it. The CSS
+    // margin puts that tip on the pointer and rotates the drawing about it.
     var pod = document.createElement("div");
     pod.className = "cursor-pod";
     pod.innerHTML =
       '<div class="pod-art">' +
         '<svg viewBox="0 0 34 46" aria-hidden="true">' +
-          '<path class="pod-stem" d="M17 6 L17 1"/>' +
-          '<path class="pod-body" d="M17 5 C28 10 30 26 17 43 C4 26 6 10 17 5 Z"/>' +
-          '<path class="pod-rib" d="M17 7 C13 21 13 32 17 41"/>' +
-          '<path class="pod-rib" d="M10.5 11 C8.5 24 10 33 13.5 40"/>' +
-          '<path class="pod-rib" d="M23.5 11 C25.5 24 24 33 20.5 40"/>' +
+          '<path class="pod-body" d="M17 2 C25 12 28 26 24 36 C22 41 12 41 10 36 C6 26 9 12 17 2 Z"/>' +
+          '<path class="pod-rib" d="M17 5 C14 17 14 28 17 38"/>' +
+          '<path class="pod-rib" d="M11.5 13 C9.5 24 11 32 14 38"/>' +
+          '<path class="pod-rib" d="M22.5 13 C24.5 24 23 32 20 38"/>' +
+          '<path class="pod-stem" d="M17 39 L17 44"/>' +
         '</svg>' +
       '</div><span class="pod-label"></span>';
     var label = $(".pod-label", pod);
 
-    document.body.appendChild(dot);
     document.body.appendChild(pod);
     document.body.classList.add("cursor-on");
 
-    var mx = innerWidth / 2, my = innerHeight / 2, px = mx, py = my, raf = 0;
+    var mx = innerWidth / 2, my = innerHeight / 2, raf = 0;
 
+    // No easing toward the pointer. The pod is the cursor, so any lag reads as
+    // the pointer being somewhere the pod is not.
     function frame() {
       raf = 0;
-      // The pod trails the dot, which is what gives it weight instead of
-      // reading as a second pointer.
-      px += (mx - px) * 0.2;
-      py += (my - py) * 0.2;
-      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
-      pod.style.transform = "translate3d(" + px + "px," + py + "px,0)";
-      if (Math.abs(mx - px) > 0.1 || Math.abs(my - py) > 0.1) queue();
+      pod.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
     }
     function queue() { if (!raf) raf = requestAnimationFrame(frame); }
 
