@@ -56,10 +56,13 @@ export function night() {
   const spot = { '#cafe': [1, .13], '#visit': [3, .86] }, go = (h, behavior) => { const [i, q] = spot[h]; scrollTo({ top: boxes[i][0] + (boxes[i][1] - H) * q, behavior }); };
   document.querySelectorAll('a[href="#cafe"],a[href="#visit"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', a.hash); go(a.hash, 'instant'); }));
   if (spot[location.hash]) addEventListener('load', () => go(location.hash, 'instant'));
-  // once the visitor leaves the bars, the pictures ahead load and decode one by one, so none arrives mid-scroll
-  new IntersectionObserver(async (e, o) => {
-    if (!e.some(x => x.isIntersecting)) return; o.disconnect();
-    for (const i of document.querySelectorAll('#story img,#cafe img,#more .set img,#visit img')) { if (!i.offsetParent) continue; i.loading = 'eager'; await i.decode().catch(() => {}); }
-  }, { rootMargin: '150% 0px' }).observe(story);
-  return { size, boxes: () => boxes };
+  // as soon as the bars are ready, the pictures below load together and decode ahead of the scroll.
+  // A soft preview stands in for each scene until its pictures are in.
+  let called = false; const load = () => {
+    if (called) return; called = true; const pics = [...document.querySelectorAll('#story img,#cafe img,#more .set img,#visit img')].filter(i => i.offsetParent); pics.forEach(i => { i.loading = 'eager'; });
+    for (const q of ['.tiles', '.far', '.set', '.door']) { const box = $(q); if (box.offsetParent) Promise.all([...box.querySelectorAll('img')].map(i => i.decode())).then(() => box.classList.add('in'), () => {}); }
+    pics.forEach(i => i.decode().catch(() => {}));
+  };
+  new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: '150% 0px' }).observe(story);
+  return { size, load, boxes: () => boxes };
 }
