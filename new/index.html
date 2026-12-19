@@ -10,6 +10,7 @@
 <link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="night.css">
 <link rel="stylesheet" href="order.css">
 </head>
 <body>
@@ -36,38 +37,57 @@
 </section>
 
 <section id="story">
-  <div class="head"><h2>From the tree to the bar</h2><p>The back of each wrapper tells the story of a physician who became a farmer.</p></div>
-  <div class="film" tabindex="0" role="group" aria-label="Photos from the farm and the kitchen">
-    <figure class="tall"><img src="assets/photos/tree.webp" width="1000" height="1333" loading="lazy" alt="Cacao tree with small pods along its branches"><figcaption>Cacao tree on the farm</figcaption></figure>
-    <figure class="small"><img src="assets/photos/fresh.webp" width="800" height="1067" loading="lazy" alt="Pale fresh cacao beans"><figcaption>Fresh beans</figcaption></figure>
-    <figure class="small low"><img src="assets/photos/dry.webp" width="800" height="1067" loading="lazy" alt="Reddish brown dried cacao beans"><figcaption>Dried beans</figcaption></figure>
-    <figure class="wide"><img src="assets/photos/spread.webp" width="1400" height="788" loading="lazy" alt="Gianduja being spread on a granite table"><figcaption>Cooling gianduja on the table</figcaption></figure>
-    <figure class="wide low"><img src="assets/photos/pipe.webp" width="1400" height="788" loading="lazy" alt="Gloved hand piping gianduja into a mould"><figcaption>Piping it into the mould</figcaption></figure>
-    <figure class="wide"><img src="assets/photos/pieces.webp" width="1400" height="788" loading="lazy" alt="Rows of gianduja pieces"><figcaption>Golden Cashews Gianduja before wrapping</figcaption></figure>
+  <div class="pin">
+    <svg id="moon" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="50"/><path d="M0 -50A50 50 0 0 0 0 50A20 50 0 0 1 0 -50Z"/></svg>
+    <div class="far" aria-hidden="true"><img src="assets/night/far.webp" loading="lazy" decoding="async" alt=""></div>
+    <div class="slide"><div class="land">
+      <div class="tiles" role="img" aria-label="A landscape moulded from chocolate: a cacao tree, an opened pod, a heap of drying beans, a bowl pouring gianduja, a mould being filled and a chocolate bar as tall as a house with its door lit"><img src="assets/night/land0.webp" loading="lazy" decoding="async" alt=""><img src="assets/night/land1.webp" loading="lazy" decoding="async" alt=""><img src="assets/night/land2.webp" loading="lazy" decoding="async" alt=""><img src="assets/night/land3.webp" loading="lazy" decoding="async" alt=""></div>
+      <figure class="stop" style="left:26.35%;top:12%;--h:0.27"><img src="assets/photos/tree.webp" width="1000" height="1333" loading="lazy" decoding="async" alt="Cacao tree with small pods along its branches"><figcaption>Cacao tree on the farm</figcaption></figure>
+      <figure class="stop" style="left:39.29%;top:14%;--h:0.27"><img src="assets/photos/fresh.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Pale fresh cacao beans"><figcaption>Fresh beans</figcaption></figure>
+      <figure class="stop" style="left:58.59%;top:12%;--h:0.25"><img src="assets/photos/dry.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Reddish brown dried cacao beans"><figcaption>Dried beans</figcaption></figure>
+      <figure class="stop" style="left:69.76%;top:13%;--h:0.25"><img src="assets/photos/spread.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Gianduja being spread on a granite table"><figcaption>Cooling gianduja on the table</figcaption></figure>
+      <figure class="stop" style="left:76.82%;top:12%;--h:0.23"><img src="assets/photos/pipe.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Gloved hand piping gianduja into a mould"><figcaption>Piping it into the mould</figcaption></figure>
+      <figure class="stop" style="left:86.82%;top:24%;--h:0.22"><img src="assets/photos/pieces.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Rows of gianduja pieces"><figcaption>Golden Cashews Gianduja before wrapping</figcaption></figure>
+    </div></div>
+    <div class="head"><h2>From the tree to the bar</h2><p>The back of each wrapper tells the story of a physician who became a farmer.</p></div>
   </div>
 </section>
 
 <section id="cafe">
-  <figure class="lead"><img src="assets/photos/shrimp.webp" width="1000" height="1000" loading="lazy" alt="Three shrimp wrapped in crispy strands on a green plate"><figcaption>Shrimp in crispy strands</figcaption></figure>
-  <div class="side"><h2>The café</h2><p>Plates from the kitchen at the shop.</p>
-    <figure><img src="assets/photos/wings.webp" width="1000" height="867" loading="lazy" alt="Chicken wings in dark chocolate sauce"><figcaption>Wings in chocolate sauce</figcaption></figure></div>
-  <figure class="third"><img src="assets/photos/cutlet.webp" width="1000" height="933" loading="lazy" alt="Cutlet topped with diced mango salsa"><figcaption>Cutlet with mango salsa</figcaption></figure>
+  <div class="pin">
+    <h2>The café</h2>
+    <div class="plates">
+      <figure class="plate3"><div class="dish"><img src="assets/night/plate-wings.webp" width="775" height="555" loading="lazy" decoding="async" alt="Chicken wings in dark chocolate sauce on a green plate"><i style="--m:url('assets/night/plate-wings.webp')"></i></div><figcaption>Wings in chocolate sauce</figcaption></figure>
+      <figure class="plate3"><div class="dish"><img src="assets/night/plate-cutlet.webp" width="1000" height="819" loading="lazy" decoding="async" alt="Cutlet topped with diced mango salsa on a green plate"><i style="--m:url('assets/night/plate-cutlet.webp')"></i></div><figcaption>Cutlet with mango salsa</figcaption></figure>
+      <figure class="plate3"><div class="dish"><img src="assets/night/plate-shrimp.webp" width="907" height="816" loading="lazy" decoding="async" alt="Three shrimp wrapped in crispy strands on a green plate"><i style="--m:url('assets/night/plate-shrimp.webp')"></i></div><figcaption>Shrimp in crispy strands</figcaption></figure>
+    </div>
+  </div>
 </section>
 
-<section id="more"><h2>Also in the shop</h2>
-  <img class="set" src="assets/shop/set.webp" srcset="assets/shop/set-1400.webp 1400w, assets/shop/set.webp 2600w" sizes="100vw" width="2600" height="1120" loading="lazy" alt="Six Sognare products on lit plaster stands under a glowing crescent moon">
+<section id="more">
+  <div class="pin">
+    <h2>Also in the shop</h2>
+    <div class="set">
+      <img class="off" src="assets/shop/set-off.webp" width="2600" height="1120" loading="lazy" decoding="async" alt="">
+      <img class="on" src="assets/shop/set.webp" srcset="assets/shop/set-1400.webp 1400w, assets/shop/set.webp 2600w" sizes="100vw" width="2600" height="1120" loading="lazy" decoding="async" alt="Six Sognare products on lit plaster stands under a glowing crescent moon">
+    </div>
   <ul>
-    <li><img src="assets/shop/cacao.webp" width="1000" height="1250" loading="lazy" alt="Gold pouch of unsweetened cacao powder"><b>Unsweetened Cacao Powder</b><span>500g</span></li>
-    <li><img src="assets/shop/drink.webp" width="1000" height="1250" loading="lazy" alt="Red pouch of chocolate drink powder"><b>Chocolate Drink Powder</b><span>500g</span></li>
-    <li><img src="assets/shop/trio.webp" width="1000" height="1250" loading="lazy" alt="Clear bag of coated cacao beans with a cream label"><b>Cacao Trio</b><span>Premium coated cacao beans</span></li>
-    <li><img src="assets/shop/trifecta.webp" width="1000" height="1250" loading="lazy" alt="Clear bag of dark coated beans with a round label"><b>Coffee Trifecta</b></li>
-    <li><img src="assets/shop/salami.webp" width="1000" height="1250" loading="lazy" alt="Three chocolate salami logs in white cotton net"><b>Chocolate Salami</b></li>
-    <li><img src="assets/shop/matcha.webp" width="1000" height="1250" loading="lazy" alt="Two green matcha chocolate bars in a clear bag"><b>Genmaicha with Matcha Chocolate</b><span>With pistachios and strawberry</span></li>
-  </ul></section>
+    <li><img src="assets/shop/cacao.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Gold pouch of unsweetened cacao powder"><b>Unsweetened Cacao Powder</b><span>500g</span></li>
+    <li><img src="assets/shop/drink.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Red pouch of chocolate drink powder"><b>Chocolate Drink Powder</b><span>500g</span></li>
+    <li><img src="assets/shop/trio.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Clear bag of coated cacao beans with a cream label"><b>Cacao Trio</b><span>Premium coated cacao beans</span></li>
+    <li><img src="assets/shop/trifecta.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Clear bag of dark coated beans with a round label"><b>Coffee Trifecta</b></li>
+    <li><img src="assets/shop/salami.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Three chocolate salami logs in white cotton net"><b>Chocolate Salami</b></li>
+    <li><img src="assets/shop/matcha.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Two green matcha chocolate bars in a clear bag"><b>Genmaicha with Matcha Chocolate</b><span>With pistachios and strawberry</span></li>
+  </ul>
+  </div>
+</section>
 
 <section id="visit">
-  <img src="assets/photos/shop.webp" width="1920" height="1080" loading="lazy" alt="Shelves of chocolate in the Sognare shop">
-  <div class="card"><h2>Visit the shop</h2><p>Cabatuan, Iloilo</p><p>Tuesday, Wednesday and Friday to Sunday<br>10am to 6pm</p><p><a href="https://www.instagram.com/sognareph">Instagram</a> <a href="https://www.facebook.com/sognareph.ilo">Facebook</a> <a href="mailto:sognare.iloph@gmail.com">sognare.iloph@gmail.com</a></p></div>
+  <div class="pin">
+    <p class="dream" aria-hidden="true">From Dreams to Reality</p>
+    <div class="door"><img src="assets/photos/shop.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Shelves of chocolate in the Sognare shop"></div>
+    <div class="card"><h2>Visit the shop</h2><p>Cabatuan, Iloilo</p><p>Tuesday, Wednesday and Friday to Sunday<br>10am to 6pm</p><p><a href="https://www.instagram.com/sognareph">Instagram</a> <a href="https://www.facebook.com/sognareph.ilo">Facebook</a> <a href="mailto:sognare.iloph@gmail.com">sognare.iloph@gmail.com</a></p></div>
+  </div>
 </section>
 </main>
 <footer><span>Sognare</span><span>G Initiatives Inc., Cabatuan, Iloilo 5031</span><a href="privacy.html">Privacy policy</a></footer>

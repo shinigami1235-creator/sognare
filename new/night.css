@@ -1,0 +1,53 @@
+/* Everything below the bars: one night, from the farm to the real shop. The plain rules come first, for
+   visitors with motion turned off. The rules under .moves pin each section while night.js drives it. */
+#story,#cafe,#more,#visit{background:var(--night);color:var(--milk);position:relative}
+#story h2,#cafe h2,#more h2,#visit h2{font-size:clamp(40px,5.4vw,88px);line-height:1.02;text-wrap:balance}
+.pin{position:relative;overflow:hidden;--stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='520' fill='%23f3dcd6'%3E%3Cg opacity='.7'%3E%3Ccircle cx='40' cy='66' r='1'/%3E%3Ccircle cx='171' cy='22' r='.8'/%3E%3Ccircle cx='233' cy='148' r='1.1'/%3E%3Ccircle cx='352' cy='71' r='.7'/%3E%3Ccircle cx='421' cy='203' r='1'/%3E%3Ccircle cx='548' cy='40' r='1.2'/%3E%3Ccircle cx='596' cy='171' r='.8'/%3E%3C/g%3E%3Cg opacity='.4'%3E%3Ccircle cx='96' cy='231' r='.9'/%3E%3Ccircle cx='129' cy='372' r='.8'/%3E%3Ccircle cx='301' cy='288' r='.9'/%3E%3Ccircle cx='388' cy='402' r='.7'/%3E%3Ccircle cx='497' cy='311' r='1'/%3E%3Ccircle cx='573' cy='452' r='.8'/%3E%3Ccircle cx='18' cy='471' r='.9'/%3E%3Ccircle cx='250' cy='488' r='.7'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* the landscape */
+#story .pin{height:100vh;height:100svh;background:var(--stars),linear-gradient(#0b0d1c 4%,#191533 34%,#38223f 62%,#1a1226 82%,#0b0d1c 99%)}
+#moon{position:absolute;right:14%;top:11%;width:clamp(92px,17vh,170px);overflow:visible}#moon circle{fill:#f3dcd0;opacity:.06}#moon path{fill:#f6dcd2;filter:drop-shadow(0 0 22px rgba(243,200,180,.45))}
+.far{position:absolute;left:0;top:-10%;height:100%;width:calc(100vh*54/12);width:calc(100svh*54/12)}.far img{height:100%;width:auto;max-width:none}
+.slide{position:absolute;inset:0;overflow-x:auto;scrollbar-color:var(--rose) transparent}
+.land{position:relative;height:100%;width:calc(100vh*85/12);width:calc(100svh*85/12)}.tiles{display:flex;height:100%;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}.tiles img{width:25%;height:100%;max-width:none}
+#story .head{position:absolute;left:var(--pad);top:clamp(88px,13vh,150px);width:min(70vh,50vw,700px);display:grid;gap:20px;pointer-events:none;text-shadow:0 0 18px #100e24,0 0 6px #100e24}#story .head p{font-size:20px;max-width:30ch;color:#dccfd0}
+.stop{position:absolute;transform:translateX(-50%);margin:0;padding:8px 8px 0;background:var(--milk);border:1px solid var(--red);box-shadow:0 18px 50px rgba(5,5,16,.6)}.stop img{height:calc(var(--h)*100vh);height:calc(var(--h)*100svh);width:auto;max-width:none;border:1px solid var(--red)}
+.stop figcaption{color:var(--ink);font-size:17px;line-height:1.25;margin:0;padding:9px 4px 11px;text-align:center;width:0;min-width:100%;box-sizing:border-box}
+
+/* the plates */
+#cafe .pin{background:var(--stars),radial-gradient(60vw 60vh at 50% 58%,rgba(122,52,44,.42),transparent 72%),var(--night);padding:clamp(80px,12vh,130px) var(--pad) clamp(48px,8vh,90px)}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,60px);align-items:end;margin-top:48px}.dish{position:relative;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55))}.dish img{width:100%}.dish i{display:none}
+#cafe figcaption{font:400 clamp(22px,2.6vw,42px)/1.15 Marcellus,serif;color:var(--milk);text-align:center;margin-top:26px}
+
+/* the stands */
+#more .pin{padding:clamp(72px,9vw,120px) 0 clamp(56px,6vw,90px)}#more h2{padding:0 var(--pad)}.set{position:relative;margin-top:24px}.set img{width:100%}.set .off{display:none}
+.set{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 88%,transparent)}
+#more ul{list-style:none;margin:6px 0 0;padding:0 6.55%;display:grid;grid-template-columns:repeat(6,1fr)}#more li{padding:0 8px;text-align:center;text-wrap:balance}#more li img{display:none}#more b{display:block;font:400 clamp(17px,1.5vw,24px)/1.25 Marcellus,serif}#more li span{margin-top:6px;color:#cdbfc2}
+
+/* the moon that opens into the shop */
+#visit .pin{min-height:min(100vh,900px);display:grid;align-items:end;background:var(--night)}.door{position:absolute;inset:0}.door img{width:100%;height:100%;object-fit:cover}.dream{display:none}
+.door::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,13,28,.86),rgba(11,13,28,.55) 34%,transparent 62%),linear-gradient(transparent 70%,rgba(11,13,28,.5))}
+.card{position:relative;z-index:2;padding:0 var(--pad) clamp(48px,9vh,96px);display:grid;gap:16px;max-width:calc(720px + var(--pad));font-size:20px}.card a{color:#f3c4ca;margin-right:16px;display:inline-block;padding:6px 0}
+
+.moves .pin{position:sticky;top:0;height:100vh;height:100svh;box-sizing:border-box}
+.moves .slide{overflow:hidden}.moves .land,.moves .far,.moves #moon,.moves .plate3,.moves .set img,.moves .door img{will-change:transform}
+.moves #cafe{height:420vh}.moves #cafe h2{position:relative;z-index:2}.moves .plates{display:block;margin:0}
+.moves .plate3{position:absolute;left:50%;top:54%;width:min(58vw,86vh);margin-left:calc(min(58vw,86vh)/-2);margin-top:calc(min(58vw,86vh)*-.40)}
+.moves .dish i{display:block;position:absolute;inset:-1px;-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%;background:radial-gradient(ellipse 56% 62% at calc(50% + var(--edge,0%)) 50%,rgba(9,9,24,.965) 90%,transparent 100%)}
+@media(min-width:801px){
+ .moves #more{height:260vh}.moves #more .pin{padding:0;display:flex;flex-direction:column;justify-content:center}.moves #more h2{position:absolute;left:0;top:clamp(88px,13vh,150px);z-index:2}
+ .moves .set{margin:0}.moves .set .off{display:block}.moves .set .on{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--on,0%) - 13%),transparent var(--on,0%));mask-image:linear-gradient(90deg,#000 calc(var(--on,0%) - 13%),transparent var(--on,0%))}
+}
+.moves #visit{height:280vh}.moves #visit .pin{background:var(--stars),var(--night)}.moves #visit .pin::before{content:"";position:absolute;inset:0;background:radial-gradient(46vh 46vh at 62% 36%,rgba(243,200,180,.34),transparent);opacity:var(--glow,1);will-change:opacity}.moves .door{clip-path:circle(13vh at 62% 36%)}
+.moves .door::after{content:"";position:absolute;inset:0;z-index:2;background:#f6dcd2;opacity:var(--veil,1);will-change:opacity}.moves .door{will-change:clip-path}.moves .door img{transform-origin:62% 36%}
+.moves .dream{display:block;position:absolute;left:var(--pad);top:36%;transform:translateY(-50%);font:400 clamp(40px,5.4vw,88px)/1.02 Marcellus,serif;width:min(44vw,8.2em);opacity:var(--say,1)}
+.moves .card{opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s,transform .5s,visibility .5s}.moves #visit.open .card,.moves #visit:focus-within .card{opacity:1;visibility:visible;transform:none}
+
+@media(max-width:800px){
+ #moon{right:9%;top:13%;width:88px}#story .head{width:calc(100vw - var(--pad)*2);top:92px;gap:12px}#story .head h2{max-width:7.5em}#story .head p{font-size:17px;max-width:24ch}
+ .stop img{height:calc(var(--h)*88vh);height:calc(var(--h)*88svh)}.stop figcaption{font-size:16px}
+ .plates{grid-template-columns:1fr;gap:44px}.moves .plate3{top:50%;width:96vw;margin-left:-48vw;margin-top:-40vw}
+ #more .set{display:none}#more h2{margin-bottom:30px}#more ul{display:flex;gap:14px;overflow-x:auto;margin:0;padding:0 var(--pad) 18px;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:thin;scrollbar-color:var(--rose) transparent}#more li{flex:0 0 min(78vw,360px);padding:0;text-align:left;scroll-snap-align:start}#more li img{display:block;width:100%;margin-bottom:14px}
+ .moves #more .pin{position:relative;height:auto}.moves #more li img{filter:brightness(.16) saturate(.5);transition:filter 1.1s}.moves #more li:nth-child(2) img{transition-delay:.35s}.moves #more.lit li img{filter:none}
+ .door::before{background:linear-gradient(transparent 20%,rgba(11,13,28,.9) 72%)}.moves #visit .pin{background:var(--stars),var(--night)}.moves #visit .pin::before{content:"";position:absolute;inset:0;background:radial-gradient(46vh 46vh at 50% 36%,rgba(243,200,180,.34),transparent);opacity:var(--glow,1);will-change:opacity}.moves .door{clip-path:circle(13vw at 50% 36%)}.moves .door img{transform-origin:50% 36%}.moves .dream{top:66%;width:calc(100vw - var(--pad)*2);text-align:center}.card{font-size:18px}
+}

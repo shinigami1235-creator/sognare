@@ -1,4 +1,5 @@
 import { store, keep } from './store.js';
+import { night } from './night.js';
 import { orderForm, orderPage, stopOrder } from './checkout.js';
 let ready = false;
 const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,7 +69,7 @@ store.shop().then(s => { shop = s; tray(); }).catch(() => {});
 const fade = (el, v) => { el.style.opacity = v; el.style.visibility = v < .02 ? 'hidden' : 'visible'; };
 function scrolled() {
   const r = op.getBoundingClientRect(); p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-  hdr.classList.toggle('dark', r.bottom < innerHeight - 8); hdr.classList.toggle('paper', $('#story').getBoundingClientRect().top < 64);
+  hdr.classList.toggle('dark', r.bottom < innerHeight - 8);
   if (!document.body.classList.contains('plain')) { fade(say0, Math.max(0, 1 - p / .10)); fade(shelf, Math.min(1, Math.max(0, (p - .84) / .08))); }
 }
 addEventListener('scroll', scrolled, { passive: true });
@@ -91,4 +92,5 @@ async function start() {
     frame(dt); scene.set(shown.p, shown.cam, shown.x); const drew = scene.tick();
     if (drew && was) aq.frame(t); was = drew; })(0);
 }
+if (!calm) night();
 scrolled(); start();
