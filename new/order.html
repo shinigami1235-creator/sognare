@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your order · Sognare Chocolate</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#efede6"><link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="order.css"></head>
+<body class="sheet"><header><a class="logo" href="index.html">Sognare</a></header>
+<main><h1>Your order</h1><div id="order" class="status"><p class="lead">Loading your order</p></div>
+<p class="after">Questions about this order? Message us on <a href="https://www.facebook.com/sognareph.ilo">Facebook</a> or <a href="https://www.instagram.com/sognareph">Instagram</a> with the order number.</p></main>
+<script type="module">
+import { showOrder } from './status.js'; import { keep } from './store.js';
+let t = 0; const go = async () => { clearInterval(t); t = await showOrder(document.querySelector('#order'), /^[0-9a-f-]{36}$/.test(location.hash.slice(1)) ? location.hash.slice(1) : keep.get('last')?.token || '00000000-0000-0000-0000-000000000000'); };
+addEventListener('hashchange', go); go();
+</script></body></html>

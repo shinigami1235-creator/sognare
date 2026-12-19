@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sognare Chocolate</title>
+<meta name="claude:search" content="Design preview of the Sognare chocolate website. Eleven chocolate bars unwrap in 3D and the place printed on each wrapper rises out of the chocolate. Below them are farm and kitchen photos, the café and the shop.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d1c">
+<link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="order.css">
+</head>
+<body>
+<a class="skip" href="#bars">Skip to the bars</a>
+<header id="top">
+  <a class="logo" href="#top" aria-label="Sognare, back to top">Sognare</a>
+  <nav aria-label="Main"><a href="#bars">Bars</a><a href="#story">Story</a><a href="#cafe">Café</a><a href="#visit">Visit</a></nav>
+  <button id="boxbtn" type="button" aria-label="Gift box, 0 bars"><i>Gift </i>box <b id="count">0</b></button>
+</header>
+
+<main>
+<section id="opening" aria-label="The bars">
+  <div class="stage">
+    <picture><source media="(max-width:800px)" srcset="assets/open/white-tall.webp"><img class="still" src="assets/open/white.webp" loading="lazy" alt="A white chocolate bar with a church made of the same chocolate rising out of its torn wrapper" hidden></picture>
+    <canvas id="scene" role="img" aria-label="White Chocolate bar opening in 3D"></canvas>
+    <p id="wait">Loading the bar</p>
+    <div class="say" id="say0"><h1>From Dreams to Reality</h1><p>Chocolate from Cabatuan, Iloilo. Every wrapper shows a place.</p><p class="cue">Scroll to open the bar</p></div>
+    <div id="shelf">
+      <div class="info" aria-live="polite"><h2 class="plate" id="barname">White Chocolate</h2><p id="bartext"></p><button class="btn" id="add" type="button">Add to gift box</button></div>
+      <div class="row" id="row" role="group" aria-label="Choose a bar"></div>
+    </div>
+  </div>
+  <div id="bars"></div>
+</section>
+
+<section id="story">
+  <div class="head"><h2>From the tree to the bar</h2><p>The back of each wrapper tells the story of a physician who became a farmer.</p></div>
+  <div class="film" tabindex="0" role="group" aria-label="Photos from the farm and the kitchen">
+    <figure class="tall"><img src="assets/photos/tree.webp" width="1000" height="1333" loading="lazy" alt="Cacao tree with small pods along its branches"><figcaption>Cacao tree on the farm</figcaption></figure>
+    <figure class="small"><img src="assets/photos/fresh.webp" width="800" height="1067" loading="lazy" alt="Pale fresh cacao beans"><figcaption>Fresh beans</figcaption></figure>
+    <figure class="small low"><img src="assets/photos/dry.webp" width="800" height="1067" loading="lazy" alt="Reddish brown dried cacao beans"><figcaption>Dried beans</figcaption></figure>
+    <figure class="wide"><img src="assets/photos/spread.webp" width="1400" height="788" loading="lazy" alt="Gianduja being spread on a granite table"><figcaption>Cooling gianduja on the table</figcaption></figure>
+    <figure class="wide low"><img src="assets/photos/pipe.webp" width="1400" height="788" loading="lazy" alt="Gloved hand piping gianduja into a mould"><figcaption>Piping it into the mould</figcaption></figure>
+    <figure class="wide"><img src="assets/photos/pieces.webp" width="1400" height="788" loading="lazy" alt="Rows of gianduja pieces"><figcaption>Golden Cashews Gianduja before wrapping</figcaption></figure>
+  </div>
+</section>
+
+<section id="cafe">
+  <figure class="lead"><img src="assets/photos/shrimp.webp" width="1000" height="1000" loading="lazy" alt="Three shrimp wrapped in crispy strands on a green plate"><figcaption>Shrimp in crispy strands</figcaption></figure>
+  <div class="side"><h2>The café</h2><p>Plates from the kitchen at the shop.</p>
+    <figure><img src="assets/photos/wings.webp" width="1000" height="867" loading="lazy" alt="Chicken wings in dark chocolate sauce"><figcaption>Wings in chocolate sauce</figcaption></figure></div>
+  <figure class="third"><img src="assets/photos/cutlet.webp" width="1000" height="933" loading="lazy" alt="Cutlet topped with diced mango salsa"><figcaption>Cutlet with mango salsa</figcaption></figure>
+</section>
+
+<section id="more"><h2>Also in the shop</h2><ul>
+  <li><img src="assets/photos/drink.webp" width="900" height="1059" loading="lazy" alt="Red pouch of chocolate drink powder"><span>Chocolate Drink Powder</span></li>
+  <li><img src="assets/photos/cacao.webp" width="900" height="1054" loading="lazy" alt="Gold pouch of cacao powder"><span>Unsweetened Cacao Powder</span></li>
+  <li><img src="assets/photos/salami.webp" width="900" height="1460" loading="lazy" alt="Chocolate salami in a small shopping cart"><span>Chocolate Salami</span></li>
+  <li><img src="assets/photos/trio.webp" width="900" height="1400" loading="lazy" alt="Clear bag of coated cacao beans"><span>Cacao Trio</span></li>
+</ul></section>
+
+<section id="visit">
+  <img src="assets/photos/shop.webp" width="1920" height="1080" loading="lazy" alt="Shelves of chocolate in the Sognare shop">
+  <div class="card"><h2>Visit the shop</h2><p>Cabatuan, Iloilo</p><p>Tuesday, Wednesday and Friday to Sunday<br>10am to 6pm</p><p><a href="https://www.instagram.com/sognareph">Instagram</a> <a href="https://www.facebook.com/sognareph.ilo">Facebook</a> <a href="mailto:sognare.iloph@gmail.com">sognare.iloph@gmail.com</a></p></div>
+</section>
+</main>
+<footer><span>Sognare</span><span>G Initiatives Inc., Cabatuan, Iloilo 5031</span><a href="privacy.html">Privacy policy</a></footer>
+
+<dialog id="box" aria-labelledby="boxtitle"><div class="boxhead"><h2 id="boxtitle">Your gift box</h2><button id="shut" type="button">Close</button></div><div id="picked"><div id="tray"></div><p id="boxnote" role="status"></p><div class="acts" id="boxacts"><button class="btn" id="order" type="button">Continue to order</button><button class="quiet" id="lastorder" type="button" hidden>See your last order</button></div></div><div id="flow" hidden></div></dialog>
+<script src="aq.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
