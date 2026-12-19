@@ -107,11 +107,11 @@ function shop() {
 }
 
 function visit(calm) {
-  const pin = $('#visit .pin'), door = $('.door'), view = $('.door img'), hit = $('#peek'); let k = 0, aim = 0, raf = 0, last = 0, drag = null;
-  const geo = () => { const W = pin.clientWidth, H = pin.clientHeight, s = W < 800, cx = W * (s ? .5 : .71), cy = H * (s ? .27 : .46), r0 = s ? Math.min(W * .30, H * .19) : Math.min(W * .17, H * .29); return { W, H, f: s ? 1.6 : 1.2, cx, cy, r0, all: Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 4 }; };
+  const pin = $('#visit .pin'), door = $('.door'), view = $('.reel'), film = $('.reel video'), hit = $('#peek'); let k = 0, aim = 0, raf = 0, last = 0, drag = null;
+  const geo = () => { const W = pin.clientWidth, H = pin.clientHeight, s = W < 800, cx = W * (s ? .5 : .71), cy = H * (s ? .27 : .46), r0 = s ? Math.min(W * .30, H * .19) : Math.min(W * .17, H * .29); return { cx, cy, r0, all: Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 4 }; };
   function draw() {
-    // the photo shrinks to fit the moon and grows back to full size as the moon opens
-    const { W, H, f, cx, cy, r0, all } = geo(), r = r0 + (all - r0) * k, fit = q => Math.min(1, 2 * f * q / H), s0 = fit(r0), s = fit(r), m = s0 < 1 ? 1 - (s - s0) / (1 - s0) : 0; view.style.transform = `translate(${(cx - W / 2) * m}px,${(cy - H / 2) * m}px) scale(${s})`;
+    // the shelf shrinks to fit the moon and grows back to full size as the moon opens
+    const { cx, cy, r0, all } = geo(), r = r0 + (all - r0) * k, w = view.offsetWidth, h = view.offsetHeight, fit = q => Math.min(1, 2.06 * q / Math.min(w, h)), s0 = fit(r0), s = fit(r), m = s0 < 1 ? 1 - (s - s0) / (1 - s0) : 0; view.style.transform = `translate(${(cx - view.offsetLeft - w / 2) * m}px,${(cy - view.offsetTop - h / 2) * m}px) scale(${s})`;
     door.style.clipPath = k >= 1 ? 'none' : `circle(${r.toFixed(1)}px at ${cx}px ${cy}px)`; pin.style.setProperty('--cx', `${cx}px`); pin.style.setProperty('--cy', `${cy}px`); pin.style.setProperty('--r', `${r0}px`); pin.style.setProperty('--k', k.toFixed(3)); pin.classList.toggle('open', aim === 1); }
   function run(t) { const dt = Math.min(40, t - last || 16); last = t; k += (aim - k) * (1 - Math.exp(-dt / 260)); if (Math.abs(aim - k) < .004) k = aim; draw(); raf = k === aim ? 0 : requestAnimationFrame(run); }
   const set = a => { aim = a; hit.setAttribute('aria-pressed', !!a); hit.firstElementChild.textContent = a ? 'Close the shop' : 'Look inside the shop'; if (calm) { k = aim; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(run); } };
@@ -121,5 +121,9 @@ function visit(calm) {
   const end = () => { if (!drag) return; const m = drag.moved; drag = null; if (m) { skip = true; setTimeout(() => { skip = false; }, 60); set(k > .12 ? 1 : 0); } }; let skip = false;
   hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
   hit.addEventListener('click', () => { if (!skip) set(aim ? 0 : 1); }); addEventListener('keydown', e => { if (e.key === 'Escape' && aim && !$('#look').open) set(0); });
+  // the shelf film loads and plays only while this section is on screen; the still picture stays under it
+  if (!calm && !navigator.connection?.saveData) { film.addEventListener('playing', () => film.classList.add('in')); const tall = matchMedia('(max-aspect-ratio:1/1)'); let near = false;
+    const play = () => { if (!near || document.hidden) return film.pause(); const src = `assets/shop-video/${tall.matches ? 'tall' : 'wide'}.mp4`; if (film.getAttribute('src') !== src) { film.classList.remove('in'); film.src = src; } film.play().catch(() => {}); };
+    new IntersectionObserver(e => { near = e.at(-1).isIntersecting; play(); }, { threshold: .15 }).observe(pin); document.addEventListener('visibilitychange', play); tall.addEventListener('change', play); }
   new ResizeObserver(draw).observe(pin); draw(); return { set };
 }
