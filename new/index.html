@@ -40,26 +40,28 @@
   <div class="pin">
     <svg id="moon" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="50"/><path d="M0 -50A50 50 0 0 0 0 50A20 50 0 0 1 0 -50Z"/></svg>
     <div class="far" aria-hidden="true"><img src="assets/night/far.webp" loading="lazy" decoding="async" alt=""></div>
-    <div class="slide"><div class="land">
-      <div class="tiles" role="img" aria-label="A landscape moulded from chocolate: a cacao tree, an opened pod, a heap of drying beans, a bowl pouring gianduja, a mould being filled and a chocolate bar as tall as a house with its door lit"><img src="assets/night/land0.webp" loading="lazy" decoding="async" alt=""><img src="assets/night/land1.webp" loading="lazy" decoding="async" alt=""><img src="assets/night/land2.webp" loading="lazy" decoding="async" alt=""><img src="assets/night/land3.webp" loading="lazy" decoding="async" alt=""></div>
-      <figure class="stop" style="left:26.35%;top:12%;--h:0.27"><img src="assets/night/tree.webp" width="465" height="620" loading="lazy" decoding="async" alt="Cacao tree with small pods along its branches"><figcaption>Cacao tree on the farm</figcaption></figure>
-      <figure class="stop" style="left:39.29%;top:14%;--h:0.27"><img src="assets/night/fresh.webp" width="465" height="620" loading="lazy" decoding="async" alt="Pale fresh cacao beans"><figcaption>Fresh beans</figcaption></figure>
-      <figure class="stop" style="left:58.59%;top:12%;--h:0.25"><img src="assets/night/dry.webp" width="465" height="620" loading="lazy" decoding="async" alt="Reddish brown dried cacao beans"><figcaption>Dried beans</figcaption></figure>
-      <figure class="stop" style="left:69.76%;top:13%;--h:0.25"><img src="assets/night/spread.webp" width="1102" height="620" loading="lazy" decoding="async" alt="Gianduja being spread on a granite table"><figcaption>Cooling gianduja on the table</figcaption></figure>
-      <figure class="stop" style="left:76.82%;top:12%;--h:0.23"><img src="assets/night/pipe.webp" width="1102" height="620" loading="lazy" decoding="async" alt="Gloved hand piping gianduja into a mould"><figcaption>Piping it into the mould</figcaption></figure>
-      <figure class="stop" style="left:86.82%;top:24%;--h:0.22"><img src="assets/night/pieces.webp" width="1102" height="620" loading="lazy" decoding="async" alt="Rows of gianduja pieces"><figcaption>Golden Cashews Gianduja before wrapping</figcaption></figure>
-    </div></div>
+    <div class="land">
+      <div class="tiles" role="img" aria-label="A cacao farm at night with a river of melted chocolate running through it"><img src="assets/night/land0.webp" loading="lazy" decoding="async" alt=""><img src="assets/night/land1.webp" loading="lazy" decoding="async" alt=""><img src="assets/night/land2.webp" loading="lazy" decoding="async" alt=""><img src="assets/night/land3.webp" loading="lazy" decoding="async" alt=""></div>
+      <div class="spot" role="button" aria-pressed="false" aria-label="A ripe pod drops from the cacao tree" data-film="tree" data-n="18" data-fps="13" data-at="7.4" style="--x0:4.6128;--x1:9.8886;--z0:1.0567;--z1:6.4224"><img src="assets/night/film/tree.webp" loading="lazy" decoding="async" alt=""><canvas width="1" height="1"></canvas></div>
+      <div class="spot" role="button" aria-pressed="false" aria-label="The pod opens and shows its white beans" data-film="pod" data-n="22" data-fps="15" data-at="17.6" style="--x0:13.2;--x1:22.0;--z0:0.8251;--z1:6.1102"><img src="assets/night/film/pod.webp" loading="lazy" decoding="async" alt=""><canvas width="1" height="1"></canvas></div>
+      <div class="spot" role="button" aria-pressed="false" aria-label="The beans dry from white to brown" data-film="dry" data-n="10" data-fps="6" data-at="28.6" style="--x0:23.8;--x1:32.8244;--z0:1.43;--z1:5.4865"><img src="assets/night/film/dry.webp" loading="lazy" decoding="async" alt=""><canvas width="1" height="1"></canvas></div>
+      <div class="spot" role="button" aria-pressed="false" aria-label="A copper bowl pours gianduja onto a granite table" data-film="pour" data-n="26" data-fps="14" data-at="42.2" style="--x0:37.6599;--x1:46.2332;--z0:0.938;--z1:10.3455"><img src="assets/night/film/pour.webp" loading="lazy" decoding="async" alt=""><canvas width="1" height="1"></canvas></div>
+      <div class="spot" role="button" aria-pressed="false" aria-label="A piping bag fills the mould" data-film="mould" data-n="26" data-fps="12" data-at="51.6" style="--x0:46.0;--x1:57.0;--z0:0.9627;--z1:10.6791"><img src="assets/night/film/mould.webp" loading="lazy" decoding="async" alt=""><canvas width="1" height="1"></canvas></div>
+      <div class="spot" role="button" aria-pressed="false" aria-label="A chocolate bar as tall as a house opens its door and lights its windows" data-film="house" data-n="14" data-fps="8" data-at="61.4" style="--x0:57.0;--x1:66.0;--z0:0.3971;--z1:10.7837"><img src="assets/night/film/house.webp" loading="lazy" decoding="async" alt=""><canvas width="1" height="1"></canvas></div>
+    </div>
     <div class="head"><h2>From the tree to the bar</h2><p>The back of each wrapper tells the story of a physician who became a farmer.</p></div>
+    <p id="hint">Drag to walk. Tap a step to see it happen.</p>
+    <div id="steps" role="group" aria-label="Steps from the tree to the bar"><button type="button">Cacao tree</button><button type="button">Fresh beans</button><button type="button">Dried beans</button><button type="button">Gianduja</button><button type="button">The mould</button><button type="button">The bar</button></div>
   </div>
 </section>
 
 <section id="cafe">
   <div class="pin">
     <h2>The café</h2>
-    <div class="plates">
-      <figure class="plate3"><div class="dish"><img src="assets/night/plate-wings.webp" width="775" height="555" loading="lazy" decoding="async" alt="Chicken wings in dark chocolate sauce on a green plate"><i style="--m:url('assets/night/plate-wings.webp')"></i></div><figcaption>Wings in chocolate sauce</figcaption></figure>
-      <figure class="plate3"><div class="dish"><img src="assets/night/plate-cutlet.webp" width="1000" height="819" loading="lazy" decoding="async" alt="Cutlet topped with diced mango salsa on a green plate"><i style="--m:url('assets/night/plate-cutlet.webp')"></i></div><figcaption>Cutlet with mango salsa</figcaption></figure>
-      <figure class="plate3"><div class="dish"><img src="assets/night/plate-shrimp.webp" width="907" height="816" loading="lazy" decoding="async" alt="Three shrimp wrapped in crispy strands on a green plate"><i style="--m:url('assets/night/plate-shrimp.webp')"></i></div><figcaption>Shrimp in crispy strands</figcaption></figure>
+    <div class="plates" role="group" aria-label="Choose a plate">
+      <button type="button" class="plate3"><i class="dish"><img src="assets/night/plate-wings.webp" width="775" height="555" loading="lazy" decoding="async" alt="Chicken wings in dark chocolate sauce on a green plate"></i><span>Wings in chocolate sauce</span></button>
+      <button type="button" class="plate3"><i class="dish"><img src="assets/night/plate-cutlet.webp" width="1000" height="819" loading="lazy" decoding="async" alt="Cutlet topped with diced mango salsa on a green plate"></i><span>Cutlet with mango salsa</span></button>
+      <button type="button" class="plate3"><i class="dish"><img src="assets/night/plate-shrimp.webp" width="907" height="816" loading="lazy" decoding="async" alt="Three shrimp wrapped in crispy strands on a green plate"></i><span>Shrimp in crispy strands</span></button>
     </div>
   </div>
 </section>
@@ -72,25 +74,31 @@
       <img class="on" src="assets/shop/set.webp" srcset="assets/shop/set-1400.webp 1400w, assets/shop/set.webp 2600w" sizes="100vw" width="2600" height="1120" loading="lazy" decoding="async" alt="Six Sognare products on lit plaster stands under a glowing crescent moon">
     </div>
   <ul>
-    <li><img src="assets/shop/cacao.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Gold pouch of unsweetened cacao powder"><b>Unsweetened Cacao Powder</b><span>500g</span></li>
-    <li><img src="assets/shop/drink.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Red pouch of chocolate drink powder"><b>Chocolate Drink Powder</b><span>500g</span></li>
-    <li><img src="assets/shop/trio.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Clear bag of coated cacao beans with a cream label"><b>Cacao Trio</b><span>Premium coated cacao beans</span></li>
-    <li><img src="assets/shop/trifecta.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Clear bag of dark coated beans with a round label"><b>Coffee Trifecta</b></li>
-    <li><img src="assets/shop/salami.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Three chocolate salami logs in white cotton net"><b>Chocolate Salami</b></li>
-    <li><img src="assets/shop/matcha.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Two green matcha chocolate bars in a clear bag"><b>Genmaicha with Matcha Chocolate</b><span>With pistachios and strawberry</span></li>
+    <li><button type="button"><img src="assets/shop/cacao.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Gold pouch of unsweetened cacao powder"><b>Unsweetened Cacao Powder</b><span>500g</span></button></li>
+    <li><button type="button"><img src="assets/shop/drink.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Red pouch of chocolate drink powder"><b>Chocolate Drink Powder</b><span>500g</span></button></li>
+    <li><button type="button"><img src="assets/shop/trio.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Clear bag of coated cacao beans with a cream label"><b>Cacao Trio</b><span>Premium coated cacao beans</span></button></li>
+    <li><button type="button"><img src="assets/shop/trifecta.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Clear bag of dark coated beans with a round label"><b>Coffee Trifecta</b></button></li>
+    <li><button type="button"><img src="assets/shop/salami.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Three chocolate salami logs in white cotton net"><b>Chocolate Salami</b></button></li>
+    <li><button type="button"><img src="assets/shop/matcha.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="Two green matcha chocolate bars in a clear bag"><b>Genmaicha with Matcha Chocolate</b><span>With pistachios and strawberry</span></button></li>
   </ul>
   </div>
+  <dialog id="look" aria-label="A closer look">
+    <img src="assets/shop/cacao.webp" width="1000" height="1250" loading="lazy" alt="">
+    <div class="name"><h3>Unsweetened Cacao Powder</h3><p></p></div>
+    <div class="turn"><button type="button" class="back">Previous</button><button type="button" class="next">Next</button></div>
+    <button type="button" class="shut">Close</button>
+  </dialog>
 </section>
 
 <section id="visit">
   <div class="pin">
-    <p class="dream" aria-hidden="true">From Dreams to Reality</p>
     <div class="door"><img src="assets/photos/shop.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Shelves of chocolate in the Sognare shop"></div>
+    <button type="button" id="peek" aria-pressed="false"><span>Look inside the shop</span></button>
     <div class="card"><h2>Visit the shop</h2><p>Cabatuan, Iloilo</p><p>Tuesday, Wednesday and Friday to Sunday<br>10am to 6pm</p><p><a href="https://www.instagram.com/sognareph">Instagram</a> <a href="https://www.facebook.com/sognareph.ilo">Facebook</a> <a href="mailto:sognare.iloph@gmail.com">sognare.iloph@gmail.com</a></p></div>
   </div>
 </section>
 </main>
-<footer><span>Sognare</span><span>G Initiatives Inc., Cabatuan, Iloilo 5031</span><a href="privacy.html">Privacy policy</a></footer>
+<footer><span>Sognare</span><span>G Initiatives Inc., Cabatuan, Iloilo 5031</span><a href="credits.html">Picture credits</a><a href="privacy.html">Privacy policy</a></footer>
 
 <dialog id="box" aria-labelledby="boxtitle"><div class="boxhead"><h2 id="boxtitle">Your gift box</h2><button id="shut" type="button">Close</button></div><div id="picked"><div id="tray"></div><p id="boxnote" role="status"></p><div class="acts" id="boxacts"><button class="btn" id="order" type="button">Continue to order</button><button class="quiet" id="lastorder" type="button" hidden>See your last order</button></div></div><div id="flow" hidden></div></dialog>
 <script src="aq.js"></script>

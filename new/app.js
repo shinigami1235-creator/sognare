@@ -92,5 +92,5 @@ async function start() {
     frame(dt); scene.set(shown.p, shown.cam, shown.x); const drew = scene.tick();
     if (drew && was) aq.frame(t); was = drew; })(0);
 }
-const below = calm ? null : night();
+const below = night(calm);
 scrolled(); start().then(() => below?.load());
