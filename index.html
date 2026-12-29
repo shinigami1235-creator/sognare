@@ -20,14 +20,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400&family=IBM+Plex+Mono:wght@400&family=Cormorant+Garamond:ital,wght@1,300&display=swap">
-<link rel="stylesheet" href="./style.css?v=c9f4c2e0">
+<link rel="stylesheet" href="./style.css?v=fc6600b0">
 
 <link rel="icon" href="./assets/site/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="./assets/site/icon-180.png">
 
 </head>
 
-<body class="">
+<body class="" data-bar3d-base="./assets/3d/">
 
 <a class="skip" href="#main">Skip to the page</a>
 
@@ -103,6 +103,77 @@
     <span>Ships nationwide with a cooler</span>
   </div>
 </div>
+
+<!-- ── THE BARS, LIVE ─────────────────────────────────────── -->
+<section class="section on-dark" id="bars" data-ground="night">
+  <div class="wrap">
+    <div class="head rise-group">
+      <div>
+        <span class="label label-blush rise"><span>Every flavour, in the round</span></span>
+        <h2 class="rise"><span style="--i:1">Turn one over</span></h2>
+      </div>
+      <a class="btn btn-ghost" href="collection/" data-reveal style="--i:3"><span>See the whole collection</span></a>
+      <div class="head-rule draw"></div>
+    </div>
+
+
+    <div class="bars-rail">
+      <div class="bar-cell" data-reveal>
+        <div class="bar3d" data-bar3d="dark">
+          <img src="assets/3d/poster-dark.jpg" alt="Dark chocolate bar, seen from above" width="420" height="651" loading="lazy">
+        </div>
+        <p class="bar-name">Dark</p>
+      </div>
+
+      <div class="bar-cell" data-reveal style="--i:1">
+        <div class="bar3d" data-bar3d="milk">
+          <img src="assets/3d/poster-milk.jpg" alt="Milk chocolate bar, seen from above" width="420" height="651" loading="lazy">
+        </div>
+        <p class="bar-name">Milk</p>
+      </div>
+
+      <div class="bar-cell" data-reveal style="--i:2">
+        <div class="bar3d" data-bar3d="matcha">
+          <img src="assets/3d/poster-matcha.jpg" alt="Matcha bar, seen from above" width="420" height="651" loading="lazy">
+        </div>
+        <p class="bar-name">Matcha</p>
+      </div>
+
+      <div class="bar-cell" data-reveal style="--i:3">
+        <div class="bar3d" data-bar3d="pineapple">
+          <img src="assets/3d/poster-pineapple.jpg" alt="Pineapple bar, seen from above" width="420" height="651" loading="lazy">
+        </div>
+        <p class="bar-name">Pineapple</p>
+      </div>
+
+      <div class="bar-cell" data-reveal style="--i:4">
+        <div class="bar3d" data-bar3d="brown-rice">
+          <img src="assets/3d/poster-brown-rice.jpg" alt="Brown rice bar, seen from above" width="420" height="651" loading="lazy">
+        </div>
+        <p class="bar-name">Brown Rice</p>
+      </div>
+
+      <div class="bar-cell" data-reveal style="--i:5">
+        <div class="bar3d" data-bar3d="golden">
+          <img src="assets/3d/poster-golden.jpg" alt="Golden bar, seen from above" width="420" height="651" loading="lazy">
+        </div>
+        <p class="bar-name">Golden</p>
+      </div>
+
+      <div class="bar-cell" data-reveal style="--i:6">
+        <!-- Still, not a live panel. A bar is a face and turning it shows the pattern; a praline
+             is a solid that needs a ground and a contact shadow, and a panel has neither, so it
+             hangs in the air. Put data-bar3d="gianduja" back on a wrapper to make it turn again:
+             the model and its solved colour are both still in place. -->
+        <div class="bar3d bar3d-still">
+          <img src="assets/3d/gianduja-band.jpg" alt="Three Golden Cashew Gianduja pralines" width="560" height="795" loading="lazy">
+        </div>
+        <p class="bar-name">Golden Cashew Gianduja</p>
+        <p class="bar-note">Praline</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ── THREE BARS ─────────────────────────────────────────── -->
 <section class="section" data-ground="paper">
@@ -259,6 +330,6 @@
 
 
 
-<script src="./site.js?v=60ee4934" defer></script>
+<script src="./site.js?v=a3465e54" defer></script>
 </body>
 </html>

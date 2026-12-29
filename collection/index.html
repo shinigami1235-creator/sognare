@@ -20,14 +20,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400&family=IBM+Plex+Mono:wght@400&family=Cormorant+Garamond:ital,wght@1,300&display=swap">
-<link rel="stylesheet" href="../style.css?v=c9f4c2e0">
+<link rel="stylesheet" href="../style.css?v=fc6600b0">
 
 <link rel="icon" href="../assets/site/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/site/icon-180.png">
 
 </head>
 
-<body class="">
+<body class="" data-bar3d-base="../assets/3d/">
 
 <a class="skip" href="#main">Skip to the page</a>
 
@@ -65,7 +65,7 @@
     <div class="rise-group">
       <span class="label rise"><span>The collection</span></span>
       <h1 class="rise"><span style="--i:1">Twelve bars, and what else is on the shelf</span></h1>
-      <p class="lede" data-reveal style="--i:3">Dark bars &#8369;285, milk &#8369;295. Everything is made by hand in small batches, so what sits on the shelf changes week to week. Message us and we will tell you what we have today.</p>
+      <p class="lede" data-reveal style="--i:3">Dark bars &#8369;285, milk &#8369;295, and the newer ones from &#8369;495. Everything is made by hand in small batches, so what sits on the shelf changes week to week. Message us and we will tell you what we have today.</p>
     </div>
   </div>
 </section>
@@ -146,17 +146,15 @@
         </div>
       </article>
 
-      <!-- PLACEHOLDER PHOTO. Replace with assets/products/80-dark.jpg. See PHOTO-GUIDE.md. -->
-      <article class="product" id="80-dark" data-reveal style="--i:3" data-placeholder="80-dark" data-key="80dark" data-cat="dark"
+      <article class="product" id="80-dark" data-reveal style="--i:3" data-key="80dark" data-cat="dark"
         data-name="80% Dark" data-cattext="Signature &middot; 80% dark" data-price="&#8369;285"
         data-notes="Our own beans, fermented five to six days and roasted in small batches."
         data-ingredients="Ask us" data-weight="100g">
         <div class="product-media" data-wipe>
-          <img src="https://images.unsplash.com/photo-1523035274455-b2e5c6d5c2e0?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
-               srcset="https://images.unsplash.com/photo-1523035274455-b2e5c6d5c2e0?auto=format&amp;fit=crop&amp;q=75&amp;w=450 450w,
-                       https://images.unsplash.com/photo-1523035274455-b2e5c6d5c2e0?auto=format&amp;fit=crop&amp;q=75&amp;w=900 900w"
-               sizes="(max-width: 700px) 90vw, 300px"
-               alt="Dark chocolate broken beside a bowl of cacao powder" loading="lazy">
+          <div class="bar3d bar3d-card" data-bar3d="dark">
+            <img src="../assets/3d/poster-dark-paper.jpg"
+                 alt="Our 80% dark bar, seen from above" width="420" height="651" loading="lazy">
+          </div>
           <button class="product-open" type="button">See the tasting notes</button>
         </div>
         <div class="product-top">
@@ -171,17 +169,104 @@
         </div>
       </article>
 
-      <!-- PLACEHOLDER PHOTO. Replace with assets/products/chocolate-salami.jpg. See PHOTO-GUIDE.md. -->
-      <article class="product" id="salami" data-reveal style="--i:4" data-placeholder="chocolate-salami" data-key="salami" data-cat="dark"
+      <article class="product" id="golden" data-reveal style="--i:4" data-key="golden"
+        data-name="Golden" data-cattext="New &middot; Salted caramel" data-price="&#8369;495"
+        data-notes="Salted caramel through chocolate, balanced so neither one takes over."
+        data-ingredients="Ask us" data-weight="100g">
+        <div class="product-media" data-wipe>
+          <div class="bar3d bar3d-card" data-bar3d="golden">
+            <img src="../assets/3d/poster-golden-paper.jpg"
+                 alt="The Golden bar, seen from above" width="420" height="651" loading="lazy">
+          </div>
+          <button class="product-open" type="button">See the tasting notes</button>
+        </div>
+        <div class="product-top">
+          <span class="label">New &middot; Salted caramel</span>
+          <span class="product-price">&#8369;495</span>
+        </div>
+        <h2>Golden</h2>
+        <p>Salted caramel through chocolate, balanced so neither one takes over.</p>
+        <div class="product-foot">
+          <button class="add" type="button" aria-pressed="false">Add to my box</button>
+          <a class="arrow" href="https://m.me/Sognareph.ilo" target="_blank" rel="noopener">Ask about it <i>&rarr;</i></a>
+        </div>
+      </article>
+
+      <article class="product" id="pineapple" data-reveal style="--i:5" data-key="pineapple"
+        data-name="Pineapple" data-cattext="New &middot; Pineapple" data-price="&#8369;595"
+        data-notes="Chocolate with a splash of tangy pineapple through it."
+        data-ingredients="Ask us" data-weight="100g">
+        <div class="product-media" data-wipe>
+          <div class="bar3d bar3d-card" data-bar3d="pineapple">
+            <img src="../assets/3d/poster-pineapple-paper.jpg"
+                 alt="The Pineapple bar, seen from above" width="420" height="651" loading="lazy">
+          </div>
+          <button class="product-open" type="button">See the tasting notes</button>
+        </div>
+        <div class="product-top">
+          <span class="label">New &middot; Pineapple</span>
+          <span class="product-price">&#8369;595</span>
+        </div>
+        <h2>Pineapple</h2>
+        <p>Chocolate with a splash of tangy pineapple through it.</p>
+        <div class="product-foot">
+          <button class="add" type="button" aria-pressed="false">Add to my box</button>
+          <a class="arrow" href="https://m.me/Sognareph.ilo" target="_blank" rel="noopener">Ask about it <i>&rarr;</i></a>
+        </div>
+      </article>
+
+      <article class="product" id="brown-rice" data-reveal style="--i:6" data-key="brownrice"
+        data-name="Brown Rice" data-cattext="New &middot; Brown rice" data-price="Ask us"
+        data-notes="Chocolate blended with real brown rice."
+        data-ingredients="Ask us" data-weight="100g">
+        <div class="product-media" data-wipe>
+          <div class="bar3d bar3d-card" data-bar3d="brown-rice">
+            <img src="../assets/3d/poster-brown-rice-paper.jpg"
+                 alt="The Brown Rice bar, seen from above" width="420" height="651" loading="lazy">
+          </div>
+          <button class="product-open" type="button">See the tasting notes</button>
+        </div>
+        <div class="product-top">
+          <span class="label">New &middot; Brown rice</span>
+          <span class="product-price">Ask us</span>
+        </div>
+        <h2>Brown Rice</h2>
+        <p>Chocolate blended with real brown rice.</p>
+        <div class="product-foot">
+          <button class="add" type="button" aria-pressed="false">Add to my box</button>
+          <a class="arrow" href="https://m.me/Sognareph.ilo" target="_blank" rel="noopener">Ask about it <i>&rarr;</i></a>
+        </div>
+      </article>
+
+
+      <article class="product" id="gianduja" data-reveal style="--i:7" data-key="gianduja"
+        data-name="Golden Cashew Gianduja" data-cattext="New &middot; Praline" data-price="Ask us"
+        data-notes="Ground cashew blended into the chocolate and poured into rounded pieces."
+        data-ingredients="Ask us">
+        <div class="product-media" data-wipe>
+          <img src="../assets/3d/gianduja-card.jpg"
+               alt="Three Golden Cashew Gianduja pralines" width="560" height="589" loading="lazy">
+          <button class="product-open" type="button">See the tasting notes</button>
+        </div>
+        <div class="product-top">
+          <span class="label">New &middot; Praline</span>
+          <span class="product-price">Ask us</span>
+        </div>
+        <h2>Golden Cashew Gianduja</h2>
+        <p>Ground cashew blended into the chocolate and poured into rounded pieces.</p>
+        <div class="product-foot">
+          <button class="add" type="button" aria-pressed="false">Add to my box</button>
+          <a class="arrow" href="https://m.me/Sognareph.ilo" target="_blank" rel="noopener">Ask about it <i>&rarr;</i></a>
+        </div>
+      </article>
+
+      <article class="product" id="salami" data-reveal style="--i:8" data-key="salami" data-cat="dark"
         data-name="Chocolate Salami" data-cattext="Signature &middot; Sliced to order" data-price="Ask us"
         data-notes="Dark chocolate rolled up with broken biscuit and nuts, chilled, then cut into rounds. An Italian classic, learned in Asti."
         data-ingredients="Ask us">
         <div class="product-media" data-wipe>
-          <img src="https://images.unsplash.com/photo-1609501885647-9cf9deffdb23?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
-               srcset="https://images.unsplash.com/photo-1609501885647-9cf9deffdb23?auto=format&amp;fit=crop&amp;q=75&amp;w=450 450w,
-                       https://images.unsplash.com/photo-1609501885647-9cf9deffdb23?auto=format&amp;fit=crop&amp;q=75&amp;w=900 900w"
-               sizes="(max-width: 700px) 90vw, 300px"
-               alt="A rolled chocolate dessert cut into rounds on a plate" loading="lazy">
+          <img src="../assets/3d/salami-card.jpg"
+               alt="A chocolate salami log with three slices cut from it" width="560" height="389" loading="lazy">
           <button class="product-open" type="button">See the tasting notes</button>
         </div>
         <div class="product-top">
@@ -196,17 +281,13 @@
         </div>
       </article>
 
-      <!-- PLACEHOLDER PHOTO. Replace with assets/products/truffles.jpg. See PHOTO-GUIDE.md. -->
-      <article class="product" id="truffles" data-reveal style="--i:5" data-placeholder="truffles" data-key="truffles" data-cat="dark"
+      <article class="product" id="truffles" data-reveal style="--i:9" data-key="truffles" data-cat="dark"
         data-name="Artisanal Truffles" data-cattext="Signature &middot; Truffles" data-price="Ask us"
         data-notes="Rolled by hand, then turned in cacao powder."
         data-ingredients="Ask us">
         <div class="product-media" data-wipe>
-          <img src="https://images.unsplash.com/photo-1597184694636-2986838febd3?auto=format&amp;fit=crop&amp;w=900&amp;q=75"
-               srcset="https://images.unsplash.com/photo-1597184694636-2986838febd3?auto=format&amp;fit=crop&amp;q=75&amp;w=450 450w,
-                       https://images.unsplash.com/photo-1597184694636-2986838febd3?auto=format&amp;fit=crop&amp;q=75&amp;w=900 900w"
-               sizes="(max-width: 700px) 90vw, 300px"
-               alt="Chocolate truffles dusted in cacao powder" loading="lazy">
+          <img src="../assets/3d/truffles-card.jpg"
+               alt="A stack of cocoa-dusted truffles" width="560" height="604" loading="lazy">
           <button class="product-open" type="button">See the tasting notes</button>
         </div>
         <div class="product-top">
@@ -336,6 +417,6 @@
 </dialog>
 
 
-<script src="../site.js?v=60ee4934" defer></script>
+<script src="../site.js?v=a3465e54" defer></script>
 </body>
 </html>

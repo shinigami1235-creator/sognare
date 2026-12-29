@@ -468,6 +468,36 @@
     });
   })();
 
+  /* ══ 9c. LIVE BARS ══════════════════════════════════════════
+     The renderer is 600KB, which is more than the rest of the site put together, so it is not
+     part of site.js and it is not fetched on page load. It arrives when a panel is within a
+     screen of the viewport, and never at all on a page that has none. Until then the panel is
+     its poster image, which is also what it stays as if the fetch fails. */
+
+  (function liveBars() {
+    var panels = $$("[data-bar3d]");
+    if (!panels.length || !("IntersectionObserver" in window)) return;
+
+    var asked = false;
+    function fetchRenderer() {
+      if (asked) return;
+      asked = true;
+      var base = document.body.getAttribute("data-bar3d-base");
+      var s = document.createElement("script");
+      s.src = (base === null ? "assets/3d/" : base) + "bars3d.js";
+      s.defer = true;
+      document.body.appendChild(s);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { fetchRenderer(); io.disconnect(); return; }
+      }
+    }, { rootMargin: "100% 0px" });
+
+    for (var i = 0; i < panels.length; i++) io.observe(panels[i]);
+  })();
+
   function queueScroll() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
 
   function start() {

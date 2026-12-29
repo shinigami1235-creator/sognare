@@ -1166,3 +1166,151 @@ dialog.sheet::backdrop { background: rgba(13, 10, 10, .62); backdrop-filter: blu
   .farm-shot.on { position: static; opacity: 1; transform: none; }
   .swipe { overflow: visible; flex-wrap: wrap; }
 }
+
+/* ══ LIVE BARS ══════════════════════════════════════════════
+   Every bar comes out of the same mould, so the whole set is one glTF file loaded once and
+   instanced per panel. Six bars and a praline cost about 190KB between them, less than a single
+   product photograph on this site.
+
+   The panel starts as its poster image and stays that way if WebGL is missing, if the model
+   fails to arrive, or until the first frame is drawn. Nothing here is load-bearing: turn the
+   script off and the section is still a row of product pictures with captions. */
+
+.bars-rail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 22px);
+  margin-top: clamp(28px, 4vw, 52px);
+}
+
+.bar-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bar3d {
+  position: relative;
+  aspect-ratio: 3 / 4.4;
+  background: var(--night-2);
+  border: 1px solid rgba(247, 241, 232, .07);
+  border-radius: 3px;
+  overflow: hidden;
+  /* A panel is a control, not a picture: the page must not select or scroll-drag out of it
+     while someone is turning the bar. */
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.bar3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.bar3d.is-held canvas { cursor: grabbing; }
+
+.bar3d > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity .55s ease;
+}
+
+.bar3d > img.is-hidden { opacity: 0; }
+
+/* Only a panel that has come alive says so. A poster that never becomes a model must not
+   advertise a drag that does nothing. */
+.bar3d::after {
+  content: "Drag to turn";
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  font: 400 9px/1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--cream-2);
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+
+.bar3d.is-live:hover::after { opacity: .75; }
+.bar3d.is-held::after { opacity: 0; }
+
+.bar-name {
+  font-family: Marcellus, Georgia, serif;
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.25;
+  text-align: center;
+  margin: 0;
+}
+
+.bar-note {
+  font: 400 10px/1.3 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cream-2);
+  margin: -8px 0 0;
+}
+
+/* Below the grid breakpoint the rail becomes one bar at a time, swiped. Native scroll-snap
+   rather than a scripted carousel: the momentum, the keyboard and the scrollbar all come free,
+   and the intersection observer that decides which panel renders already means only the one on
+   screen is doing any work. */
+@media (max-width: 1080px) {
+  .bars-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+
+  .bars-rail {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* Bleed to the viewport edge so a half-visible neighbour shows there is more to swipe. */
+    margin-inline: calc(50% - 50vw);
+    padding-inline: 12vw;
+  }
+  .bars-rail::-webkit-scrollbar { display: none; }
+  .bar-cell {
+    flex: 0 0 76vw;
+    scroll-snap-align: center;
+    padding-inline: 8px;
+  }
+  .bar3d { aspect-ratio: 3 / 4; }
+  /* The hint sits over the bar on a narrow panel, so it stays one short line. The neighbours
+     showing at either edge already say the rail swipes. */
+  .bar3d::after { opacity: .6; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar3d > img { transition: none; }
+}
+
+/* A panel used as a product card fills the media box the card already defines, rather than
+   imposing the rail's shape on it. */
+.product-media .bar3d-card {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper-alt);
+}
+
+.product-media .bar3d-card::after { bottom: 14px; color: var(--ink); }
+
+/* A cell that holds a photograph rather than a model. Same frame as its neighbours, no hint. */
+.bar3d-still > img { object-fit: cover; }
+.bar3d-still::after { content: none; }
