@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://ihtktxfeuxivwaupeadd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16182a">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Sognare Restaurant</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="staff.css">
+</head>
+<body>
+<header>
+  <h1>Sognare</h1>
+  <nav id="tabs" aria-label="Screens" hidden>
+    <button type="button" data-tab="kitchen">Kitchen <b id="n-kitchen"></b></button>
+    <button type="button" data-tab="floor">Waiter <b id="n-floor"></b></button>
+    <button type="button" data-tab="manage" id="tab-manage" hidden>Manager</button>
+  </nav>
+  <span id="net" role="status"></span>
+  <button type="button" id="sound" hidden>Turn on sound</button>
+</header>
+<main>
+  <section id="join"></section>
+  <section id="kitchen" hidden></section>
+  <section id="floor" hidden></section>
+  <section id="manage" hidden></section>
+</main>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<div id="print-area"></div>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="staff.js"></script>
+</body>
+</html>
