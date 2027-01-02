@@ -17,6 +17,17 @@ A supervisor device also gets the Manager tab.
 
 Open Manager, then Tables and QR codes and press Print all. Six codes fit on an A4 page with cut lines. Add tables on the same screen.
 
+## Changing the menu
+
+Open Manager, then Menu. Each change shows on guests' phones within seconds.
+
+- Add an item: type the name, description, price and section, then choose a photo.
+- Edit: change any of these, replace or remove the photo, mark it sold out or move it on the menu.
+- Take off the menu hides an item. It stays under Off the menu, where Put back returns it.
+- A new section appears when an item is saved with a new section name.
+- Orders already sent keep their old price.
+- A drink that is also in Sognare Sales takes its new price when the price changes there. A price changed here stays here.
+
 ## A table from start to end
 
 1. A guest scans the code. The waiter's screen shows that the table opened. Press Guests are here. When nobody is there, open the table and press Close without payment.

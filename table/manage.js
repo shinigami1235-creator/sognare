@@ -69,15 +69,17 @@ function exportCsv() {
 // ---------- menu ----------
 function menu() {
   const on = data.menu.filter(m => m.active), off = data.menu.filter(m => !m.active);
-  const line = m => el('li', {}, m.photo ? photo(m.photo) : el('span', { class: 'nophoto' }), el('div', {}, el('strong', {}, m.name), el('span', {}, [m.section, m.descr, m.available ? '' : 'Sold out'].filter(Boolean).join('. '))), el('b', {}, peso(m.price)), el('button', { type: 'button', onclick: () => editItem(m) }, 'Edit'));
+  const line = m => el('li', {}, m.photo ? photo(m.photo) : el('span', { class: 'nophoto' }), el('div', {}, el('strong', {}, m.name), el('span', {}, [m.section, m.descr, m.available ? '' : 'Sold out'].filter(Boolean).join('. '))), el('b', {}, peso(m.price)), el('button', { type: 'button', onclick: () => editItem(m) }, 'Edit'),
+    el('button', { type: 'button', onclick: async e => { e.target.disabled = true; try { await save('tb_save_item', { m: { ...m, active: !m.active } }, m.active ? `${m.name} is off the menu` : `${m.name} is back on the menu`); } catch (x) { toast(explain(x)); e.target.disabled = false; } } }, m.active ? 'Take off the menu' : 'Put back'));
   box().replaceChildren(el('div', { class: 'bar' }, el('button', { type: 'button', class: 'primary', onclick: () => editItem(null) }, 'Add an item')), el('ul', { class: 'items' }, on.map(line)), ...(off.length ? [el('h2', {}, 'Off the menu'), el('ul', { class: 'items' }, off.map(line))] : []));
 }
 function editItem(m) {
   const f = { section: el('input', { value: m?.section || 'Food', maxlength: '40', list: 'sections' }), name: el('input', { value: m?.name || '', maxlength: '80' }), descr: el('input', { value: m?.descr || '', maxlength: '300' }), price: el('input', { value: m ? String(m.price / 100) : '', inputmode: 'decimal', maxlength: '9' }), sort: el('input', { value: String(m?.sort ?? Math.max(0, ...data.menu.map(x => x.sort)) + 10), inputmode: 'numeric', maxlength: '5' }) };
   const tick = (on, text) => { const c = el('input', { type: 'checkbox', checked: on }); return [c, el('label', { class: 'tick' }, c, text)]; };
   const [out, outL] = tick(m ? !m.available : false, 'Sold out'), [ex, exL] = tick(m?.has_extras, 'Guests can add extras to it'), [isx, isxL] = tick(m?.is_extra, 'It is an extra for other items'), [act, actL] = tick(m ? m.active : true, 'On the menu');
-  let pic = m?.photo || '', fresh = null; const show = el('div', { class: 'pic' }), file = el('input', { type: 'file', accept: 'image/*', onchange: async () => { try { fresh = await shrink(file.files[0]); show.replaceChildren(el('img', { src: fresh, alt: '' })); } catch { toast('This photo could not be opened.'); } } });
-  if (pic) show.append(photo(pic));
+  let pic = m?.photo || '', fresh = null; const show = el('div', { class: 'pic' }), file = el('input', { type: 'file', accept: 'image/*', onchange: async () => { try { fresh = await shrink(file.files[0]); show.replaceChildren(el('img', { src: fresh, alt: '' }), drop); } catch { toast('This photo could not be opened.'); } } });
+  const drop = el('button', { type: 'button', onclick: () => { pic = ''; fresh = null; file.value = ''; show.replaceChildren(); } }, 'Remove photo');
+  if (pic) show.append(photo(pic), drop);
   openDialog({ title: m ? m.name : 'New item', yes: 'Save', body: [el('datalist', { id: 'sections' }, [...new Set(data.menu.map(x => x.section))].map(s => el('option', { value: s }))), el('label', {}, 'Name', f.name), el('label', {}, 'Description', f.descr), el('div', { class: 'two' }, el('label', {}, 'Price in pesos', f.price), el('label', {}, 'Section', f.section)),
     el('label', {}, 'Photo', file), show, el('label', {}, 'Place on the menu (low numbers come first)', f.sort), outL, exL, isxL, actL],
     submit: async () => {
