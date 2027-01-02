@@ -122,14 +122,14 @@ end $$;
 
 -- Staff screens ask "anything new since n?" every few seconds. This counts every change.
 create or replace function public.tb_bump() returns trigger language plpgsql security definer set search_path = '' as $$
-begin update public.tb_rev set n = n + 1; return null; end $$;
+begin update public.tb_rev set n = n + 1 where one; return null; end $$;
 do $$ declare t text; begin
   foreach t in array array['tb_settings','tb_tables','tb_menu','tb_visits','tb_orders','tb_items','tb_calls'] loop
     execute format('create or replace trigger tb_bump after insert or update or delete on public.%I for each statement execute function public.tb_bump()', t);
   end loop;
 end $$;
 create or replace function public.tb_menu_changed() returns trigger language plpgsql security definer set search_path = '' as $$
-begin update public.tb_settings set menu_rev = menu_rev + 1; return null; end $$;
+begin update public.tb_settings set menu_rev = menu_rev + 1 where one; return null; end $$;
 create or replace trigger tb_menu_changed after insert or update or delete on public.tb_menu for each statement execute function public.tb_menu_changed();
 
 -- A price changed in the sales program or the costing reaches the same item on this menu.
@@ -502,7 +502,7 @@ begin
   if length(coalesce(s->>'notice', '')) > 200 then raise exception 'too_long'; end if;
   begin
     update public.tb_settings set taking_orders = (s->>'taking_orders')::boolean, notice = btrim(coalesce(s->>'notice', '')), service_rate = (s->>'service_rate')::numeric, service_on = s->>'service_on',
-      discount_rate = (s->>'discount_rate')::numeric, vat_on = (s->>'vat_on')::boolean, vat_rate = (s->>'vat_rate')::numeric, menu_rev = menu_rev + 1;
+      discount_rate = (s->>'discount_rate')::numeric, vat_on = (s->>'vat_on')::boolean, vat_rate = (s->>'vat_rate')::numeric, menu_rev = menu_rev + 1 where one;
   exception when others then raise exception 'bad_settings'; end;
 end $$;
 
@@ -514,7 +514,7 @@ begin
   update public.sl_sales set void = jsonb_build_object('at', to_char(now() at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'), 'reason', btrim(why)), client_updated_at = now()
     where id = (select sale_id from public.tb_visits where id = v) and void is null;
   if not found then raise exception 'changed'; end if;
-  update public.tb_rev set n = n + 1;
+  update public.tb_rev set n = n + 1 where one;
 end $$;
 
 -- Sales, orders and times from one day to another, in Manila days. Times are in seconds.

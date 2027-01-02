@@ -11,6 +11,11 @@ const code = async n => (await sql('select code from tb_tables where name = $1',
 const order = (items, x = {}) => ({ id: id(), seconds: 42, note: '', items, ...x }), one = (i, qty = 1, extras = [], note = '') => ({ id: i, qty, extras, note });
 const step = (o, was, what) => waiter('tb_step', { order_id: o, was, what }), serve = async o => { await step(o, 'pending', 'receive'); await step(o, 'preparing', 'ready'); await step(o, 'ready', 'deliver'); };
 
+// Supabase's web API refuses UPDATE and DELETE without WHERE, which a plain Postgres allows
+import { readFileSync } from 'node:fs';
+const src = readFileSync(new URL('../supabase/table.sql', import.meta.url), 'utf8').replace(/--[^\n]*/g, '');
+for (const m of src.match(/\b(update public\.\w+|delete from)[^;]*;/g)) t('has WHERE', /\bwhere\b/.test(m), m);
+
 // who may do what
 for (const f of ['tb_board', 'tb_manage', 'tb_pay', 'tb_report', 'tb_need', 'tb_new_code', 'tb_sums', 'tb_orders_json']) await no('guest ' + f, '', () => g(f, {}));
 for (const tb of ['tb_tables', 'tb_visits', 'tb_orders', 'tb_settings']) for (const r of ['anon', 'authenticated']) t(`${r} closed ${tb}`, (await sql(`select has_table_privilege($1, 'public.' || $2, 'select') or has_table_privilege($1, 'public.' || $2, 'insert') or has_table_privilege($1, 'public.' || $2, 'update') p`, [r, tb]))[0].p === false);
@@ -28,8 +33,8 @@ await no('deliver early', 'changed', () => step(o1.id, 'pending', 'deliver')); a
 await no('pay undelivered', 'undelivered', () => waiter('tb_pay', { v: v.visit, how: 'cash', ref: '', expected: 0 }));
 await step(o1.id, 'preparing', 'ready'); await step(o1.id, 'ready', 'deliver');
 await no('more seniors than guests', 'bad_guests', () => waiter('tb_set_guests', { v: v.visit, guest_count: 1, senior_count: 2, pwd_count: 0, id_list: [] }));
-await waiter('tb_set_guests', { v: v.visit, guest_count: 4, senior_count: 1, pwd_count: 0, id_list: [{ kind: 'senior', name: 'A', number: '123' }] });
-s = await g('tb_look', { v: v.visit }); t('senior: 100 off, food 1,900', s.due.discount === 10000, s.due); t('service after discount', s.due.service === 19000 && s.due.total === 209000, s.due); t('guest never sees IDs', !JSON.stringify(s).includes('123'));
+await waiter('tb_set_guests', { v: v.visit, guest_count: 4, senior_count: 1, pwd_count: 0, id_list: [{ kind: 'senior', name: 'A', number: 'QC-777-X' }] });
+s = await g('tb_look', { v: v.visit }); t('senior: 100 off, food 1,900', s.due.discount === 10000, s.due); t('service after discount', s.due.service === 19000 && s.due.total === 209000, s.due); t('guest never sees IDs', !JSON.stringify(s).includes('QC-777-X'));
 const set = x => boss('tb_save_settings', { s: { taking_orders: true, notice: '', service_rate: 10, service_on: 'after', discount_rate: 20, vat_on: false, vat_rate: 12, ...x } });
 await set({ vat_on: true }); s = await g('tb_look', { v: v.visit }); t('VAT example 1,857.14', s.due.food - s.due.vat_off - s.due.discount === 185714, s.due);
 await set({ service_on: 'before' }); t('service before', (await g('tb_look', { v: v.visit })).due.service === 20000); await set({ service_on: 'without' }); t('service without share', (await g('tb_look', { v: v.visit })).due.service === 15000); await no('bad settings', 'bad_settings', () => set({ service_rate: 99 })); await set({});
